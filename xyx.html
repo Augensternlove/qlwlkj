@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>辟谣之战 </title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(0, 15, 40, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+            position: relative;
+            border: 3px solid #00ccff;
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+        }
+
+        header {
+            background: rgba(0, 30, 60, 0.9);
+            padding: 25px;
+            text-align: center;
+            border-bottom: 3px solid #ff3366;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 204, 0, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            color: #ffcc00;
+            text-shadow: 0 0 15px rgba(255, 204, 0, 0.8), 0 0 30px rgba(255, 204, 0, 0.5);
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+            position: relative;
+            z-index: 1;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                text-shadow: 0 0 15px rgba(255, 204, 0, 0.8), 0 0 30px rgba(255, 204, 0, 0.5);
+            }
+
+            50% {
+                text-shadow: 0 0 20px rgba(255, 204, 0, 1), 0 0 40px rgba(255, 204, 0, 0.7);
+            }
+
+            100% {
+                text-shadow: 0 0 15px rgba(255, 204, 0, 0.8), 0 0 30px rgba(255, 204, 0, 0.5);
+            }
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #66ccff;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+            font-weight: 500;
+        }
+
+        .game-area {
+            display: flex;
+            padding: 25px;
+            min-height: 650px;
+        }
+
+        .start-screen {
+            text-align: center;
+            padding: 40px 20px;
+            width: 100%;
+        }
+
+        .mode-select {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 50px 0;
+            flex-wrap: wrap;
+        }
+
+        .mode-card {
+            width: 320px;
+            background: rgba(0, 40, 80, 0.7);
+            border-radius: 20px;
+            padding: 30px 25px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 3px solid #00ccff;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            z-index: 1;
+        }
+
+        .mode-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 204, 255, 0.1), rgba(255, 51, 102, 0.1));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .mode-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 15px 35px rgba(0, 204, 255, 0.5);
+            border-color: #ffcc00;
+        }
+
+        .mode-card:hover::before {
+            opacity: 1;
+        }
+
+        .mode-card h3 {
+            font-size: 2.1rem;
+            color: #ffcc00;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #ff3366;
+            position: relative;
+        }
+
+        .mode-card h3::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background: #ffcc00;
+        }
+
+        .mode-card p {
+            color: #cce5ff;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-size: 1.05rem;
+            min-height: 120px;
+        }
+
+        .mode-card .icon {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            color: #66ccff;
+            text-shadow: 0 0 10px rgba(102, 204, 255, 0.5);
+        }
+
+        .difficulty-select {
+            margin: 30px 0 20px;
+        }
+
+        .difficulty-select h4 {
+            font-size: 1.3rem;
+            color: #ffcc00;
+            margin-bottom: 15px;
+        }
+
+        .difficulty-options {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .difficulty-btn {
+            padding: 12px 30px;
+            background: rgba(0, 40, 80, 0.7);
+            border: 2px solid #00ccff;
+            border-radius: 10px;
+            color: #66ccff;
+            font-size: 1.15rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 110px;
+        }
+
+        .difficulty-btn:hover {
+            background: rgba(255, 204, 0, 0.2);
+            border-color: #ffcc00;
+            color: #ffcc00;
+        }
+
+        .difficulty-btn.active {
+            background: rgba(255, 204, 0, 0.3);
+            border-color: #ffcc00;
+            color: #ffcc00;
+            box-shadow: 0 0 15px rgba(255, 204, 0, 0.5);
+        }
+
+        .room-code {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .room-code input {
+            padding: 14px 20px;
+            border: 2px solid #00ccff;
+            border-radius: 10px;
+            background: rgba(0, 30, 60, 0.9);
+            color: white;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .room-code input::placeholder {
+            color: #88aaff;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: width 0.5s;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #ff3366, #ff6600);
+            box-shadow: 0 5px 15px rgba(255, 51, 102, 0.5);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 51, 102, 0.7);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #00ccff, #0066ff);
+            box-shadow: 0 5px 15px rgba(0, 204, 255, 0.5);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 204, 255, 0.7);
+        }
+
+        .start-btn {
+            padding: 18px 60px;
+            font-size: 1.6rem;
+            background: linear-gradient(45deg, #00cc66, #00ccaa);
+            border: none;
+            border-radius: 60px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.4s;
+            box-shadow: 0 8px 25px rgba(0, 204, 102, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .start-btn::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 40px;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(25deg);
+            transition: all 0.7s;
+        }
+
+        .start-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 10px 30px rgba(0, 204, 102, 0.7);
+        }
+
+        .start-btn:hover::after {
+            left: 120%;
+        }
+
+        .player-section,
+        .chat-section {
+            border-radius: 18px;
+            padding: 25px;
+            border-width: 2px;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .player-card {
+            background: rgba(0, 40, 80, 0.7);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            position: relative;
+            border: 2px solid #00ccff;
+            transition: all 0.3s;
+        }
+
+        .player-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 204, 255, 0.5);
+        }
+
+        .player-card.eliminated {
+            opacity: 0.6;
+            border-color: #ff3366;
+            filter: grayscale(80%);
+        }
+
+        .player-card .vote-count {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff3366;
+            color: white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 0 10px rgba(255, 51, 102, 0.7);
+        }
+
+        .rumor-card {
+            background: rgba(200, 0, 0, 0.2);
+            border: 3px solid #ff3366;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 25px 0;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 0 20px rgba(255, 51, 102, 0.3);
+            animation: pulseRumor 2s infinite;
+        }
+
+        @keyframes pulseRumor {
+            0% {
+                box-shadow: 0 0 15px rgba(255, 51, 102, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 25px rgba(255, 51, 102, 0.5);
+            }
+
+            100% {
+                box-shadow: 0 0 15px rgba(255, 51, 102, 0.3);
+            }
+        }
+
+        .rumor-title {
+            color: #ffcc00;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px rgba(255, 204, 0, 0.7);
+        }
+
+        .rumor-content {
+            font-style: italic;
+            color: #ff9999;
+            font-size: 1.3rem;
+            line-height: 1.6;
+        }
+
+        .rules-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .rules-box {
+            background: rgba(0, 30, 60, 0.95);
+            border: 3px solid #00ccff;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 0 40px rgba(0, 204, 255, 0.5);
+        }
+
+        .rules-box h2 {
+            color: #ffcc00;
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+        }
+
+        .rules-box ul {
+            list-style-type: none;
+            padding: 0 20px;
+        }
+
+        .rules-box li {
+            margin-bottom: 25px;
+            padding-left: 30px;
+            position: relative;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #cce5ff;
+        }
+
+        .rules-box li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #ff3366;
+            font-size: 2rem;
+            top: -5px;
+        }
+
+        .rules-box .highlight {
+            color: #ffcc00;
+            font-weight: bold;
+        }
+
+        .rules-box .role-highlight {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 5px;
+            margin: 0 3px;
+        }
+
+        .truth-keeper {
+            background: rgba(0, 100, 0, 0.3);
+            color: #00ff88;
+        }
+
+        .rumor-spreader {
+            background: rgba(100, 0, 0, 0.3);
+            color: #ff3366;
+        }
+
+        .civilian {
+            background: rgba(0, 40, 100, 0.3);
+            color: #66ccff;
+        }
+
+        .rules-box .btn {
+            display: block;
+            margin: 30px auto 0;
+            padding: 15px 50px;
+            font-size: 1.3rem;
+        }
+
+        .player-role.truth-keeper {
+            color: #00cc66;
+            font-weight: bold;
+        }
+
+        .player-role.rumor-spreader {
+            color: #ff3366;
+            font-weight: bold;
+        }
+
+        .player-role.civilian {
+            color: #66ccff;
+        }
+
+        .vote-btn {
+            padding: 10px 20px;
+            background: rgba(0, 40, 80, 0.7);
+            border: 2px solid #00ccff;
+            border-radius: 10px;
+            color: #66ccff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            min-width: 100px;
+        }
+
+        .vote-btn:hover {
+            background: rgba(255, 204, 0, 0.2);
+            border-color: #ffcc00;
+            color: #ffcc00;
+        }
+
+        .vote-btn.selected {
+            background: rgba(255, 204, 0, 0.3);
+            border-color: #ffcc00;
+            color: #ffcc00;
+            box-shadow: 0 0 15px rgba(255, 204, 0, 0.5);
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            background: rgba(0, 40, 80, 0.5);
+        }
+
+        .message.player {
+            background: rgba(0, 80, 120, 0.5);
+            border-left: 4px solid #00ccff;
+        }
+
+        .message.bot {
+            background: rgba(80, 40, 120, 0.5);
+            border-left: 4px solid #cc66ff;
+        }
+
+        .message.system {
+            background: rgba(120, 40, 40, 0.5);
+            border-left: 4px solid #ff3366;
+        }
+
+        .message-sender {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #ffcc00;
+        }
+
+        .message-content {
+            line-height: 1.5;
+        }
+
+        .game-info {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(0, 30, 60, 0.9);
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 10px;
+            border: 1px solid #00ccff;
+        }
+
+        .info-item {
+            text-align: center;
+        }
+
+        .info-label {
+            font-size: 0.9rem;
+            color: #aaccff;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ffcc00;
+        }
+
+        .eliminated {
+            opacity: 0.5;
+            filter: grayscale(80%);
+        }
+
+        .game-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .result-box {
+            background: rgba(0, 30, 60, 0.95);
+            border: 3px solid #00ccff;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(0, 204, 255, 0.5);
+            animation: scaleIn 0.5s ease;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .result-box h2 {
+            color: #ffcc00;
+            font-size: 3rem;
+            margin-bottom: 30px;
+            text-shadow: 0 0 15px rgba(255, 204, 0, 0.8);
+        }
+
+        .result-box.win h2 {
+            color: #00ff88;
+            text-shadow: 0 0 15px rgba(0, 255, 136, 0.8);
+        }
+
+        .result-box.lose h2 {
+            color: #ff3366;
+            text-shadow: 0 0 15px rgba(255, 51, 102, 0.8);
+        }
+
+        .role-list {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .role-item {
+            background: rgba(0, 40, 80, 0.7);
+            border-radius: 15px;
+            padding: 15px;
+            min-width: 120px;
+        }
+
+        .role-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .role-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .role-type {
+            font-size: 0.9rem;
+            color: #aaccff;
+        }
+
+        .result-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            background: rgba(0, 40, 80, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ffcc00;
+        }
+
+        .stat-label {
+            color: #66ccff;
+        }
+
+        /* 响应式布局优化 - 移动端适配 */
+        @media (max-width: 900px) {
+            .mode-select {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .mode-card {
+                width: 100%;
+                max-width: 500px;
+            }
+
+            .game-area {
+                flex-direction: column;
+                padding: 15px;
+                min-height: auto;
+            }
+
+            .player-section {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+
+            .chat-section {
+                width: 100%;
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            /* 游戏区域布局调整 */
+            .game-screen {
+                flex-direction: column !important;
+            }
+
+            .player-section,
+            .chat-section {
+                width: 100% !important;
+            }
+
+            /* 聊天区域高度调整 */
+            .chat-messages {
+                max-height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+
+            header {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+                margin-bottom: 10px;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .mode-card {
+                padding: 20px 15px;
+            }
+
+            .mode-card h3 {
+                font-size: 1.8rem;
+            }
+
+            .mode-card p {
+                min-height: auto;
+            }
+
+            .difficulty-options {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .difficulty-btn {
+                width: 100%;
+                padding: 10px;
+            }
+
+            .room-code input {
+                padding: 12px;
+                font-size: 1rem;
+            }
+
+            .btn {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+
+            .start-btn {
+                padding: 15px 40px;
+                font-size: 1.4rem;
+                width: 100%;
+                max-width: 300px;
+            }
+
+            /* 游戏区域调整 */
+            .rumor-card {
+                padding: 15px;
+                margin: 15px 0;
+            }
+
+            .rumor-title {
+                font-size: 1.3rem;
+            }
+
+            .rumor-content {
+                font-size: 1.1rem;
+            }
+
+            .players-container {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)) !important;
+                gap: 10px;
+            }
+
+            .player-card {
+                padding: 10px;
+            }
+
+            .vote-section {
+                padding: 10px;
+            }
+
+            .vote-btn {
+                min-width: auto;
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+
+            .game-info {
+                flex-wrap: wrap;
+                gap: 10px;
+                padding: 10px;
+            }
+
+            .info-item {
+                flex: 1 1 40%;
+                min-width: 120px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                border-radius: 12px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+                letter-spacing: 1px;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .game-area {
+                padding: 10px;
+            }
+
+            .start-screen {
+                padding: 20px 10px;
+            }
+
+            .mode-card h3 {
+                font-size: 1.6rem;
+            }
+
+            .mode-card .icon {
+                font-size: 2.5rem;
+            }
+
+            .result-box h2 {
+                font-size: 2.2rem;
+            }
+
+            .role-list {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .role-item {
+                width: 100%;
+                max-width: 250px;
+            }
+
+            .result-stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .players-container {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+
+            header button {
+                top: 10px;
+                right: 10px;
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+
+            /* 游戏信息区域调整 */
+            .game-info {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .info-item {
+                flex: 0 0 auto;
+                width: 100%;
+            }
+
+            /* 聊天区域输入框调整 */
+            .chat-input {
+                flex-direction: column;
+            }
+
+            .chat-input input {
+                border-radius: 10px 10px 0 0 !important;
+            }
+
+            .chat-input button {
+                border-radius: 0 0 10px 10px !important;
+                padding: 12px !important;
+            }
+        }
+
+        @media (max-width: 400px) {
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            .players-container {
+                grid-template-columns: 1fr !important;
+            }
+
+            .player-card {
+                max-width: 220px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .rumor-card {
+                padding: 12px 15px;
+                margin: 15px 0;
+                border-radius: 12px;
+            }
+
+            .rumor-title {
+                font-size: 1.2rem;
+                margin-bottom: 10px;
+            }
+
+            .rumor-content {
+                font-size: 1rem;
+                line-height: 1.5;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .rumor-card {
+                padding: 10px 12px;
+                margin: 10px 0;
+            }
+
+            .rumor-title {
+                font-size: 1.1rem;
+            }
+
+            .rumor-content {
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .players-container {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) !important;
+                gap: 12px;
+            }
+
+            .player-card {
+                padding: 12px;
+                border-radius: 12px;
+            }
+
+            .player-card .avatar {
+                font-size: 1.8rem;
+                margin-bottom: 8px;
+            }
+
+            .player-card .player-name {
+                font-size: 1rem;
+                margin-bottom: 5px;
+            }
+
+            .player-card .player-role {
+                font-size: 0.9rem;
+                margin-bottom: 8px;
+            }
+
+            .player-card .vote-count {
+                width: 25px;
+                height: 25px;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .players-container {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 10px;
+            }
+
+            .player-card {
+                padding: 10px;
+                min-height: auto;
+            }
+
+            .player-card .avatar {
+                font-size: 1.5rem;
+                margin-bottom: 5px;
+            }
+
+            .player-card .player-name {
+                font-size: 0.9rem;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .player-card .player-role {
+                font-size: 0.8rem;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .chat-section {
+                padding: 15px;
+                height: auto;
+                min-height: 400px;
+            }
+
+            .chat-messages {
+                max-height: 280px;
+                margin-bottom: 15px;
+            }
+
+            .message {
+                padding: 8px 12px;
+                margin-bottom: 12px;
+                border-radius: 8px;
+            }
+
+            .message-sender {
+                font-size: 0.9rem;
+                margin-bottom: 3px;
+            }
+
+            .message-content {
+                font-size: 0.95rem;
+                line-height: 1.4;
+            }
+
+            .chat-input {
+                display: flex;
+                gap: 8px;
+            }
+
+            .chat-input input {
+                flex: 1;
+                padding: 12px;
+                font-size: 0.95rem;
+                border-radius: 8px;
+            }
+
+            .chat-input button {
+                padding: 12px 18px;
+                font-size: 0.95rem;
+                border-radius: 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .chat-section {
+                padding: 10px;
+                min-height: 350px;
+            }
+
+            .chat-messages {
+                max-height: 220px;
+            }
+
+            .message {
+                padding: 6px 10px;
+                margin-bottom: 10px;
+            }
+
+            .message-sender {
+                font-size: 0.85rem;
+            }
+
+            .message-content {
+                font-size: 0.9rem;
+            }
+
+            .chat-input {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .chat-input input,
+            .chat-input button {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .vote-btn {
+                padding: 8px 12px;
+                font-size: 0.9rem;
+                min-width: auto;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <button onclick="goBack()" style="position: absolute; top: 20px; right: 20px;
+             background: #ff3366; color: white; border: none; border-radius: 50%; width: 40px; height: 40px; 
+             font-size: 1.2rem; cursor: pointer; z-index: 100;">←</button>
+            <h1>辟谣之战</h1>
+            <div class="subtitle">在这个谣言四起的小镇，你的身份可能是守护者、传播者或普通市民，找出真相或散布谣言！</div>
+        </header>
+
+        <div class="game-area">
+            <div class="start-screen" id="startScreen">
+                <h2 style="font-size: 2.5rem; margin-bottom: 10px; color: #ffcc00;">选择游戏模式</h2>
+                <p style="color: #aaccff; max-width: 800px; margin: 0 auto 40px; line-height: 1.8; font-size: 1.1rem;">
+                    每局游戏你的身份将随机分配！可能是真相守护者、谣言传播者或普通市民，目标各不相同。
+                </p>
+
+                <div class="mode-select">
+                    <div class="mode-card" onclick="selectMode('single')">
+                        <div class="icon">🎲</div>
+                        <h3>单人模式</h3>
+                        <p>体验随机身份玩法！系统分配1-2名谣言传播者，每局游戏时长60分钟，随机分配玩家身份。</p>
+                        <div class="difficulty-select">
+                            <h4>选择难度：</h4>
+                            <div class="difficulty-options">
+                                <div class="difficulty-btn" data-difficulty="easy" onclick="selectDifficulty('easy')">简单
+                                </div>
+                                <div class="difficulty-btn" data-difficulty="medium"
+                                    onclick="selectDifficulty('medium')">一般</div>
+                                <div class="difficulty-btn" data-difficulty="hard" onclick="selectDifficulty('hard')">困难
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mode-card" onclick="selectMode('multi')">
+                        <div class="icon">👥</div>
+                        <h3>多人模式</h3>
+                        <p>与好友一起体验身份随机玩法！创建房间或加入好友房间，最多支持8人同时游戏。</p>
+                        <div class="room-code">
+                            <input type="text" placeholder="输入6位房间号" id="roomCode">
+                            <button class="btn btn-secondary" onclick="joinRoom()">加入房间</button>
+                        </div>
+                        <button class="btn btn-primary" onclick="createRoom()" style="width: 100%;">创建房间</button>
+                    </div>
+                </div>
+
+                <button class="start-btn" id="startGameBtn" onclick="startGame()">开始游戏</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="rules-overlay" id="rulesOverlay" style="display: none;">
+        <div class="rules-box">
+            <h2>游戏规则</h2>
+            <ul>
+                <li>游戏中有三种角色：<span class="role-highlight truth-keeper">真相守护者</span>、<span
+                        class="role-highlight rumor-spreader">谣言传播者</span>和<span
+                        class="role-highlight civilian">普通市民</span></li>
+                <li>你的身份<span class="highlight">完全随机</span>，每局游戏都不同</li>
+                <li>每局游戏有<span class="highlight">1-2名谣言传播者</span>（随机）</li>
+                <li>游戏时长：<span class="highlight">60分钟</span></li>
+                <li><span class="role-highlight truth-keeper">真相守护者</span>目标：找出并淘汰所有谣言传播者</li>
+                <li><span class="role-highlight rumor-spreader">谣言传播者</span>目标：隐藏身份并混淆视听</li>
+                <li><span class="role-highlight civilian">普通市民</span>目标：帮助真相守护者找出谣言传播者</li>
+                <li>每轮游戏分为两个阶段：<span class="highlight">讨论阶段</span>和<span class="highlight">投票阶段</span></li>
+                <li>在讨论阶段，所有玩家必须<span class="highlight">发言一次</span></li>
+                <li>在投票阶段，每位玩家必须<span class="highlight">投一票</span></li>
+                <li>投票结束后，得票最多的玩家将被<span class="highlight">淘汰</span>并揭示身份</li>
+                <li>当所有<span class="highlight">谣言传播者被淘汰</span>时，真相守护者获胜</li>
+                <li>如果最后只剩下一名玩家和谣言传播者，或者时间耗尽，则<span class="highlight">谣言传播者获胜</span></li>
+            </ul>
+            <button class="btn btn-primary" onclick="closeRules()">开始游戏</button>
+        </div>
+    </div>
+    <div class="game-overlay" id="gameOverlay" style="display: none;">
+        <div class="result-box" id="resultBox">
+            <h2 id="resultTitle">游戏结束</h2>
+            <div class="role-list" id="roleList">
+            </div>
+            <div class="result-stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="totalRounds">0</div>
+                    <div class="stat-label">总回合</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="rumorsSpread">0</div>
+                    <div class="stat-label">传播谣言</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="truthsShared">0</div>
+                    <div class="stat-label">真相分享</div>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="restartGame()" style="margin-top: 30px;">重新开始</button>
+        </div>
+    </div>
+
+    <script>
+        // 添加返回函数
+        function goBack() {
+            window.location.href = 'index.html#scene0';
+        }
+        // 游戏配置
+        const gameConfig = {
+            mode: null,
+            difficulty: 'medium',
+            gameDuration: 60 * 60,
+            currentTime: 60 * 60,
+            players: [],
+            rumorPool: [
+                "吃香蕉和枣子会导致中毒甚至死亡",
+                "5G网络会传播新冠病毒",
+                "注射新冠疫苗会改变人体DNA",
+                "喝白酒可以预防新冠肺炎",
+                "手机充电时接电话会爆炸",
+                "WIFI辐射会致癌",
+                "微波炉加热食物会产生致癌物质",
+                "喝可乐会导致骨质疏松",
+                "吃方便面会导致胃癌",
+                "戴隐形眼镜会导致失明",
+                "喝豆浆会导致乳腺癌",
+                "吃小龙虾会导致重金属中毒",
+                "使用味精会致癌",
+                "坐月子期间不能洗头洗澡"
+            ],
+            currentRumor: "",
+            roles: ['真相守护者', '普通市民', '谣言传播者'],
+            currentPhase: 'discussion',
+            currentRound: 1,
+            maxRounds: 15,
+            voteInProgress: false,
+            hasSpoken: false,
+            aiHasSpoken: {},
+            playerRole: null,
+            selectedVote: null,
+            hasVoted: false,
+            allPlayersSpoken: false,
+            player发言状态: {},
+            gameEnded: false
+        };
+
+        const playerTemplates = [
+            { id: 1, name: "你", role: null, status: "alive", avatar: "🧑", votes: 0 },
+            { id: 2, name: "市民小王", role: null, status: "alive", avatar: "👨", votes: 0 },
+            { id: 3, name: "李教授", role: null, status: "alive", avatar: "👴", votes: 0 },
+            { id: 4, name: "张医生", role: null, status: "alive", avatar: "👨‍⚕️", votes: 0 },
+            { id: 5, name: "赵大妈", role: null, status: "alive", avatar: "👵", votes: 0 },
+            { id: 6, name: "钱记者", role: null, status: "alive", avatar: "👩‍💼", votes: 0 },
+            { id: 7, name: "孙老师", role: null, status: "alive", avatar: "👩‍🏫", votes: 0 },
+            { id: 8, name: "周学生", role: null, status: "alive", avatar: "👦", votes: 0 }
+        ];
+
+        let players = [];
+        const startScreen = document.getElementById('startScreen');
+        const startGameBtn = document.getElementById('startGameBtn');
+        const rulesOverlay = document.getElementById('rulesOverlay');
+        const gameOverlay = document.getElementById('gameOverlay');
+        const resultBox = document.getElementById('resultBox');
+        const resultTitle = document.getElementById('resultTitle');
+        const roleList = document.getElementById('roleList');
+
+        // 显示游戏规则
+        function showRules() {
+            rulesOverlay.style.display = 'flex';
+        }
+
+        // 关闭游戏规则
+        function closeRules() {
+            rulesOverlay.style.display = 'none';
+            createGameUI();
+            initGame();
+        }
+
+        function showGameOver() {
+            gameOverlay.style.display = 'flex';
+            const rumorSpreaders = players.filter(p => p.role === '谣言传播者');
+            const truthKeepers = players.filter(p => p.role === '真相守护者');
+            const civilians = players.filter(p => p.role === '普通市民');
+            const rumorsAlive = rumorSpreaders.filter(p => p.status === 'alive').length;
+            const truthsAlive = truthKeepers.filter(p => p.status === 'alive').length;
+
+            let result = '';
+            if (rumorsAlive === 0) {
+                result = '真相守护者获胜！';
+                resultTitle.textContent = '真相胜利！';
+                resultBox.classList.add('win');
+            } else if (truthsAlive === 0 || (truthsAlive + civilians.length) <= rumorsAlive) {
+                result = '谣言传播者获胜！';
+                resultTitle.textContent = '谣言胜利！';
+                resultBox.classList.add('lose');
+            } else {
+                result = '游戏结束！时间耗尽';
+                resultTitle.textContent = '游戏结束';
+            }
+
+            // 更新统计数据
+            document.getElementById('totalRounds').textContent = gameConfig.currentRound;
+            document.getElementById('rumorsSpread').textContent = players.filter(p => p.role === '谣言传播者').length;
+            document.getElementById('truthsShared').textContent = players.filter(p => p.role === '真相守护者').length;
+
+            // 生成角色信息
+            roleList.innerHTML = '';
+            players.forEach(player => {
+                const roleItem = document.createElement('div');
+                roleItem.className = 'role-item';
+
+                let roleIcon = '👤';
+                if (player.role === '真相守护者') roleIcon = '🛡️';
+                if (player.role === '谣言传播者') roleIcon = '🔥';
+
+                roleItem.innerHTML = `
+                    <div class="role-icon">${roleIcon}</div>
+                    <div class="role-name">${player.name}</div>
+                    <div class="role-type ${player.role === '真相守护者' ? 'truth-keeper' :
+                        player.role === '谣言传播者' ? 'rumor-spreader' : 'civilian'}">
+                        ${player.role}
+                    </div>
+                    <div>状态: ${player.status === 'alive' ? '存活' : '淘汰'}</div>
+                `;
+                roleList.appendChild(roleItem);
+            });
+
+            // 添加结果消息
+            const resultMessage = document.createElement('div');
+            resultMessage.style.marginTop = '20px';
+            resultMessage.style.fontSize = '1.2rem';
+            resultMessage.style.color = '#ffcc00';
+            resultMessage.textContent = result;
+            resultBox.appendChild(resultMessage);
+        }
+
+        // 重新开始游戏
+        function restartGame() {
+            gameOverlay.style.display = 'none';
+            startScreen.style.display = 'block';
+            gameConfig.gameEnded = false;
+            resultBox.classList.remove('win', 'lose');
+        }
+
+        // 选择游戏模式
+        function selectMode(mode) {
+            gameConfig.mode = mode;
+            document.querySelectorAll('.mode-card').forEach(card => {
+                card.style.borderColor = card.querySelector('h3').textContent.includes(mode === 'single' ? '单人' : '多人')
+                    ? '#ffcc00' : '#00ccff';
+                card.style.transform = card.querySelector('h3').textContent.includes(mode === 'single' ? '单人' : '多人')
+                    ? 'translateY(-15px) scale(1.03)' : 'translateY(0) scale(1)';
+            });
+
+            if (mode === 'single') {
+                startGameBtn.textContent = "开始单人游戏";
+            } else {
+                startGameBtn.textContent = "开始多人游戏";
+            }
+        }
+
+        // 选择难度
+        function selectDifficulty(difficulty) {
+            gameConfig.difficulty = difficulty;
+            document.querySelectorAll('.difficulty-btn').forEach(btn => {
+                if (btn.dataset.difficulty === difficulty) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        // 创建房间
+        function createRoom() {
+            if (gameConfig.mode !== 'multi') return;
+            const roomCode = Math.floor(100000 + Math.random() * 900000);
+            alert(`房间创建成功！房间号：${roomCode}\n\n邀请好友输入此房间号加入游戏。\n\n注意：多人功能需要服务器支持，此演示版将启动单人模式。`);
+            startGame();
+        }
+
+        // 加入房间
+        function joinRoom() {
+            if (gameConfig.mode !== 'multi') return;
+            const roomCode = document.getElementById('roomCode').value;
+            if (!roomCode) {
+                alert('请输入房间号');
+                return;
+            }
+            if (roomCode.length !== 6 || isNaN(roomCode)) {
+                alert('请输入6位数字房间号');
+                return;
+            }
+            alert(`正在加入房间 ${roomCode}...\n\n多人模式功能需要服务器支持。此演示版将启动单人模式。`);
+            startGame();
+        }
+        function startGame() {
+            if (!gameConfig.mode) {
+                alert('请选择游戏模式');
+                return;
+            }
+
+            if (gameConfig.mode === 'single' && !gameConfig.difficulty) {
+                alert('请选择难度');
+                return;
+            }
+
+            startScreen.style.display = 'none';
+            showRules();
+        }
+        function assignRoles() {
+            players = JSON.parse(JSON.stringify(playerTemplates));
+            const rumorSpreaderCount = Math.random() < 0.5 ? 1 : 2;
+            for (let i = 0; i < rumorSpreaderCount; i++) {
+                let availablePlayers = players.filter(p => !p.role && p.id !== 1);
+                if (availablePlayers.length === 0) break;
+
+                const randomIndex = Math.floor(Math.random() * availablePlayers.length);
+                availablePlayers[randomIndex].role = '谣言传播者';
+            }
+            const playerRoleOptions = ['真相守护者', '普通市民'];
+            if (Math.random() < 0.3) {
+                playerRoleOptions.push('谣言传播者');
+            }
+
+            const playerRoleIndex = Math.floor(Math.random() * playerRoleOptions.length);
+            players[0].role = playerRoleOptions[playerRoleIndex];
+            gameConfig.playerRole = playerRoleOptions[playerRoleIndex];
+            players.forEach(player => {
+                if (!player.role) {
+                    player.role = Math.random() < 0.5 ? '普通市民' : '真相守护者';
+                }
+            });
+
+            const hasTruthKeeper = players.some(p => p.role === '真相守护者');
+            if (!hasTruthKeeper) {
+                const availablePlayers = players.filter(p => p.role === '普通市民' && p.id !== 1);
+                if (availablePlayers.length > 0) {
+                    const randomIndex = Math.floor(Math.random() * availablePlayers.length);
+                    availablePlayers[randomIndex].role = '真相守护者';
+                }
+            }
+        }
+
+        // 创建游戏界面
+        function createGameUI() {
+            const gameArea = document.querySelector('.game-area');
+            gameArea.innerHTML = `
+                <div class="game-screen" style="width: 100%; display: flex; flex-direction: column;">
+                    <div style="display: flex; gap: 20px; flex: 1;">
+                        <div class="player-section" style="flex: 1;">
+                            <h3 class="section-title" style="text-align: center; color: #ffcc00; margin-bottom: 20px; font-size: 1.8rem;">玩家列表</h3>
+                            <div class="rumor-card">
+                                <div class="rumor-title">今日谣言</div>
+                                <div class="rumor-content" id="currentRumor">加载中...</div>
+                            </div>
+                            <div class="players-container" id="playersContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; margin-top: 20px; position: relative;">
+                                <!-- 玩家卡片将通过JS动态生成 -->
+                            </div>
+                            <div class="vote-section" style="margin-top: 20px; padding: 15px; background: rgba(80, 0, 40, 0.3); border-radius: 10px; border: 1px solid #ff3366; display: none;" id="voteSection">
+                                <div class="vote-title" style="text-align: center; color: #ff3366; margin-bottom: 10px;">投票环节 - 你认为谁是谣言传播者？</div>
+                                <div class="vote-options" id="voteOptions" style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+                                    <!-- 投票选项将通过JS动态生成 -->
+                                </div>
+                                <button class="btn btn-primary" onclick="submitVote()" style="margin-top: 15px; width: 100%;">确认投票</button>
+                            </div>
+                        </div>
+                        <div class="chat-section" style="width: 350px;">
+                            <h3 class="section-title" style="text-align: center; color: #ffcc00; margin-bottom: 20px; font-size: 1.8rem;">讨论区</h3>
+                            <div id="speakingStatusIndicator" style="text-align: center; margin: 15px 0; font-weight: bold;"></div>
+                            <div class="chat-messages" id="chatMessages" style="flex: 1; background: rgba(0, 10, 20, 0.7); border-radius: 10px; padding: 15px; margin-bottom: 15px; overflow-y: auto; max-height: 400px; border: 1px solid #00ccff;">
+                                <div class="message system">
+                                    <div class="message-sender">系统消息</div>
+                                    <div class="message-content">游戏即将开始，请稍候...</div>
+                                </div>
+                            </div>
+                            <div class="chat-input" style="display: flex; margin-top: 10px;">
+                                <input type="text" id="messageInput" placeholder="输入你的发言..." 
+                                       style="flex: 1; padding: 12px 15px; border: 2px solid #00ccff; border-radius: 10px 0 0 10px; 
+                                              background: rgba(0, 30, 60, 0.9); color: white; font-size: 1rem;">
+                                <button class="btn btn-secondary" onclick="sendMessage()" 
+                                        style="border-radius: 0 10px 10px 0; padding: 0 20px;">发送</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="game-info">
+                        <div class="info-item">
+                            <div class="info-label">当前回合</div>
+                            <div class="info-value" id="currentRound">1/${gameConfig.maxRounds}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">游戏时间</div>
+                            <div class="info-value" id="gameTime">60:00</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">当前阶段</div>
+                            <div class="info-value" id="currentPhase">讨论阶段</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">你的身份</div>
+                            <div class="info-value ${gameConfig.playerRole === '真相守护者' ? 'truth-keeper' :
+                    gameConfig.playerRole === '谣言传播者' ? 'rumor-spreader' : 'civilian'}" id="playerRole">
+                                ${gameConfig.playerRole || '未知'}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        function initPlayerSpeakingStatus() {
+            players.forEach(player => {
+                if (player.status === 'alive') {
+                    gameConfig.player发言状态[player.id] = false;
+                }
+            });
+        }
+        function markAsSpoken(playerId) {
+            const player = players.find(p => p.id === playerId);
+            if (player && player.status === 'eliminated') return;
+
+            gameConfig.player发言状态[playerId] = true;
+            updateSpeakingStatusUI();
+
+            checkAllPlayersSpoken();
+        }
+
+        function checkAllPlayersSpoken() {
+            const alivePlayers = players.filter(p => p.status === 'alive');
+            const allSpoken = alivePlayers.every(p => gameConfig.player发言状态[p.id]);
+
+            if (allSpoken) {
+                gameConfig.allPlayersSpoken = true;
+                endDiscussionPhase();
+            }
+        }
+
+        function updateSpeakingStatusUI() {
+            players.forEach(player => {
+                const card = document.querySelector(`.player-card[data-id="${player.id}"]`);
+                if (card) {
+                    const statusEl = card.querySelector('.speaking-status');
+                    if (statusEl) {
+                        if (player.status === 'eliminated') {
+                            statusEl.textContent = "已淘汰";
+                            statusEl.style.color = "#ff3366";
+                        } else {
+                            statusEl.textContent = gameConfig.player发言状态[player.id] ? "已发言" : "未发言";
+                            statusEl.style.color = gameConfig.player发言状态[player.id] ? "#00ff88" : "#ff3366";
+                        }
+                    }
+                }
+            });
+
+            const alivePlayers = players.filter(p => p.status === 'alive');
+            const remaining = alivePlayers.filter(p => !gameConfig.player发言状态[p.id]).length;
+            const statusIndicator = document.getElementById('speakingStatusIndicator');
+            if (statusIndicator) {
+                statusIndicator.textContent = `等待发言: ${remaining}人`;
+                statusIndicator.style.color = remaining > 0 ? "#ffcc00" : "#00ff88";
+            }
+        }
+
+        function endDiscussionPhase() {
+            addSystemMessage("所有玩家已发言完毕，现在进入投票阶段");
+            gameConfig.currentPhase = 'voting';
+            gameConfig.voteInProgress = true;
+            gameConfig.hasVoted = false;
+            gameConfig.selectedVote = null;
+            document.getElementById('voteSection').style.display = 'block';
+            updateGameInfo();
+            generateVoteOptions();
+        }
+
+        function sendMessage() {
+            const messageInput = document.getElementById('messageInput');
+            const message = messageInput.value.trim();
+            if (players[0].status === 'eliminated') {
+                addSystemMessage("你已被淘汰，无法发言");
+                return;
+            }
+
+            if (message && gameConfig.currentPhase === 'discussion' && !gameConfig.player发言状态[1]) {
+                addMessage("你", message, "player");
+                markAsSpoken(1);
+                messageInput.value = '';
+                setTimeout(() => {
+                    startAISpeaking();
+                }, 1000);
+            }
+        }
+        function startAISpeaking() {
+            const remainingAIPlayers = players
+                .filter(p => p.id !== 1 && p.status === "alive" && !gameConfig.player发言状态[p.id])
+                .sort(() => Math.random() - 0.5);
+
+            if (remainingAIPlayers.length > 0) {
+                const nextSpeaker = remainingAIPlayers[0];
+                setTimeout(() => {
+                    const aiMessage = generateAIMessage(nextSpeaker);
+                    addMessage(nextSpeaker.name, aiMessage, "bot");
+                    markAsSpoken(nextSpeaker.id);
+                    startAISpeaking();
+                }, 2000 + Math.random() * 3000);
+            }
+        }
+        function generateAIMessage(player) {
+            if (player.role === '谣言传播者') {
+                const messages = [
+                    `我觉得这个谣言听起来很有道理，可能是真的。`,
+                    `我听说过类似的事情，应该是有根据的。`,
+                    `大家不要轻易否定，也许这个说法是对的呢？`,
+                    `我觉得${players[Math.floor(Math.random() * players.length)].name}的怀疑很有问题。`,
+                    `我不太相信官方的解释，这个谣言可能是真的。`
+                ];
+                return messages[Math.floor(Math.random() * messages.length)];
+            } else if (player.role === '真相守护者') {
+                const messages = [
+                    `这个说法没有科学依据，大家不要相信。`,
+                    `我查阅过相关资料，这是典型的谣言。`,
+                    `大家要理性判断，不要被不实信息误导。`,
+                    `我怀疑${players[Math.floor(Math.random() * players.length)].name}在故意误导大家。`,
+                    `这个谣言已经被权威机构辟谣了，大家可以去查证。`
+                ];
+                return messages[Math.floor(Math.random() * messages.length)];
+            } else {
+                const messages = [
+                    `我不太确定这个说法的真实性，大家怎么看？`,
+                    `有没有人知道这个信息的来源？`,
+                    `我觉得应该谨慎判断，不要轻易下结论。`,
+                    `听完大家的分析，我觉得这个可能是谣言。`,
+                    `我以前好像听说过，但不确定是不是真的。`
+                ];
+                return messages[Math.floor(Math.random() * messages.length)];
+            }
+        }
+        function addMessage(sender, content, type) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            messageDiv.innerHTML = `
+                <div class="message-sender">${sender}</div>
+                <div class="message-content">${content}</div>
+            `;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        function addSystemMessage(content) {
+            addMessage("系统消息", content, "system");
+        }
+        function createPlayerCards() {
+            const container = document.getElementById('playersContainer');
+            container.innerHTML = '';
+
+            players.forEach(player => {
+                const card = document.createElement('div');
+                card.className = `player-card ${player.status === 'eliminated' ? 'eliminated' : ''}`;
+                card.dataset.id = player.id;
+
+                card.innerHTML = `
+                    <div style="font-size: 2.5rem; margin-bottom: 10px;">${player.avatar}</div>
+                    <div style="font-weight: bold; margin-bottom: 5px;">${player.name}</div>
+                    <div class="player-role ${player.role === '真相守护者' ? 'truth-keeper' :
+                        player.role === '谣言传播者' ? 'rumor-spreader' : 'civilian'}">
+                        ${player.id === 1 ? player.role : '???'}
+                    </div>
+                    <div class="speaking-status" style="margin-top: 8px; font-size: 0.9rem;">
+                        ${player.status === 'eliminated' ? '已淘汰' : '未发言'}
+                    </div>
+                    ${player.status === 'alive' ? `<div class="vote-count">${player.votes}</div>` : ''}
+                `;
+
+                container.appendChild(card);
+            });
+        }
+        function generateVoteOptions() {
+            const voteOptions = document.getElementById('voteOptions');
+            voteOptions.innerHTML = '';
+
+            players.forEach(player => {
+                if (player.status === 'alive' && player.id !== 1) {
+                    const voteBtn = document.createElement('div');
+                    voteBtn.className = 'vote-btn';
+                    voteBtn.dataset.playerId = player.id;
+                    voteBtn.innerHTML = `${player.avatar} ${player.name}`;
+                    voteBtn.onclick = () => selectVote(player.id);
+                    voteOptions.appendChild(voteBtn);
+                }
+            });
+        }
+
+        // 选择投票对象
+        function selectVote(playerId) {
+            if (!gameConfig.voteInProgress || gameConfig.hasVoted) return;
+
+            // 清除之前的选择
+            document.querySelectorAll('.vote-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            const selectedBtn = document.querySelector(`.vote-btn[data-player-id="${playerId}"]`);
+            if (selectedBtn) {
+                selectedBtn.classList.add('selected');
+                gameConfig.selectedVote = playerId;
+            }
+        }
+        function submitVote() {
+            if (players[0].status === 'eliminated') {
+                addSystemMessage("你已被淘汰，无法投票");
+                return;
+            }
+
+            if (gameConfig.hasVoted) {
+                addSystemMessage("你已经投过票了");
+                return;
+            }
+
+            if (!gameConfig.selectedVote) {
+                addSystemMessage("请选择投票对象");
+                return;
+            }
+            const player = players.find(p => p.id === gameConfig.selectedVote);
+            if (player) {
+                player.votes++;
+                gameConfig.hasVoted = true;
+                updateVoteCounts();
+                addSystemMessage(`你投票给了 ${player.name}`);
+                document.querySelectorAll('.vote-btn').forEach(btn => {
+                    btn.style.pointerEvents = 'none';
+                    if (parseInt(btn.dataset.playerId) !== gameConfig.selectedVote) {
+                        btn.style.opacity = '0.5';
+                    }
+                });
+                simulateAIVotes();
+            }
+        }
+        function simulateAIVotes() {
+            const aiPlayers = players.filter(p => p.status === 'alive' && p.id !== 1);
+            aiPlayers.forEach((ai, index) => {
+                setTimeout(() => {
+                    const possibleTargets = players.filter(p =>
+                        p.status === 'alive' && p.id !== ai.id
+                    );
+
+                    if (possibleTargets.length > 0) {
+                        const randomTarget = possibleTargets[
+                            Math.floor(Math.random() * possibleTargets.length)
+                        ];
+                        players.find(p => p.id === randomTarget.id).votes++;
+                        addSystemMessage(`${ai.name} 投票给了 ${randomTarget.name}`);
+                        updateVoteCounts();
+                        checkAllVoted(aiPlayers, index);
+                    }
+                }, 1000 + (index * 1500));
+            });
+        }
+
+        // 更新票数显示
+        function updateVoteCounts() {
+            players.forEach(player => {
+                const card = document.querySelector(`.player-card[data-id="${player.id}"]`);
+                if (card) {
+                    let voteCountEl = card.querySelector('.vote-count');
+                    if (!voteCountEl) {
+                        voteCountEl = document.createElement('div');
+                        voteCountEl.className = 'vote-count';
+                        card.appendChild(voteCountEl);
+                    }
+                    voteCountEl.textContent = player.votes > 0 ? player.votes : '';
+                }
+            });
+        }
+
+        function checkAllVoted(aiPlayers, lastIndex) {
+            if (lastIndex === aiPlayers.length - 1) {
+                setTimeout(() => {
+                    // 显示投票结果
+                    showVoteResults();
+                }, 1500);
+            }
+        }
+
+        // 显示投票结果
+        function showVoteResults() {
+            const maxVotes = Math.max(...players.map(p => p.votes));
+            const eliminatedPlayers = players.filter(p => p.votes === maxVotes);
+            if (eliminatedPlayers.length === 1) {
+                const eliminated = eliminatedPlayers[0];
+                eliminated.status = 'eliminated';
+                addSystemMessage(`投票结束！${eliminated.name} 被淘汰，身份是：${eliminated.role}`)
+
+                const card = document.querySelector(`.player-card[data-id="${eliminated.id}"]`);
+                if (card) {
+                    card.classList.add('eliminated');
+                    card.querySelector('.player-role').textContent = eliminated.role;
+                    card.querySelector('.speaking-status').textContent = "已淘汰";
+                    card.querySelector('.speaking-status').style.color = "#ff3366";
+                }
+            } else {
+                // 平票情况
+                const names = eliminatedPlayers.map(p => p.name).join('、');
+                addSystemMessage(`投票结束！出现平票（${names}），本轮无人被淘汰`);
+            }
+
+            resetVotingState();
+
+            // 检查游戏是否结束
+            const gameEnded = checkGameEnd();
+
+            if (!gameEnded) {
+                setTimeout(() => {
+                    startNewDiscussion();
+                }, 5000);
+            }
+        }
+
+        function checkGameEnd() {
+            const rumorSpreaders = players.filter(p => p.role === '谣言传播者');
+            const truthKeepers = players.filter(p => p.role === '真相守护者');
+
+            const alivePlayers = players.filter(p => p.status === 'alive');
+
+            const rumorsAlive = rumorSpreaders.filter(p => p.status === 'alive').length;
+            if (rumorsAlive === 0) {
+                showGameOver();
+                return true;
+            }
+
+            const othersAlive = alivePlayers.length - rumorsAlive;
+            if (rumorsAlive >= othersAlive) {
+                showGameOver();
+                return true;
+            }
+
+            if (gameConfig.currentRound >= gameConfig.maxRounds) {
+                showGameOver();
+                return true;
+            }
+
+            return false;
+        }
+
+        function startNewDiscussion() {
+            gameConfig.currentRound++;
+            gameConfig.currentPhase = 'discussion';
+            gameConfig.allPlayersSpoken = false;
+            updateGameInfo();
+            addSystemMessage(`第${gameConfig.currentRound}轮开始！当前谣言：${gameConfig.currentRumor}`);
+            addSystemMessage("讨论阶段开始，请每位玩家发言");
+
+            players.forEach(player => {
+                if (player.status === 'alive') {
+                    gameConfig.player发言状态[player.id] = false;
+                }
+            });
+
+            updateSpeakingStatusUI();
+        }
+
+        function resetVotingState() {
+            gameConfig.voteInProgress = false;
+            gameConfig.hasVoted = false;
+            gameConfig.selectedVote = null;
+
+            document.getElementById('voteSection').style.display = 'none';
+
+            players.forEach(p => p.votes = 0);
+        }
+        function updateGameInfo() {
+            document.getElementById('currentRound').textContent = `${gameConfig.currentRound}/${gameConfig.maxRounds}`;
+
+            const minutes = Math.floor(gameConfig.currentTime / 60);
+            const seconds = gameConfig.currentTime % 60;
+            document.getElementById('gameTime').textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+            document.getElementById('currentPhase').textContent =
+                gameConfig.currentPhase === 'discussion' ? '讨论阶段' : '投票阶段';
+
+            document.getElementById('playerRole').textContent = gameConfig.playerRole;
+            document.getElementById('playerRole').className = `info-value ${gameConfig.playerRole === '真相守护者' ? 'truth-keeper' :
+                gameConfig.playerRole === '谣言传播者' ? 'rumor-spreader' : 'civilian'}`;
+        }
+
+        function initGame() {
+            assignRoles();
+            initPlayerSpeakingStatus();
+            createPlayerCards();
+            updateSpeakingStatusUI();
+            gameConfig.currentRumor = gameConfig.rumorPool[Math.floor(Math.random() * gameConfig.rumorPool.length)];
+            document.getElementById('currentRumor').textContent = gameConfig.currentRumor;
+            updateGameInfo();
+            addSystemMessage(`游戏开始！当前谣言：${gameConfig.currentRumor}`);
+            addSystemMessage(`你的身份是：${gameConfig.playerRole}，请开始讨论`);
+        }
+    </script>
+</body>
+
+</html>

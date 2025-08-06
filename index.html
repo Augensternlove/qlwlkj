@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>清朗网络空间 - 网络谣言共治行动</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="./piyao.css">
+
+</head>
+
+<body>
+
+    <!-- 添加视频层 -->
+    <div class="video-overlay" id="videoOverlay">
+        <div class="video-container">
+            <button class="video-close" id="videoClose">跳过视频</button>
+            <img src="" alt="">
+            <video id="rumorVideo" controls autoplay>
+                <source src="./辟谣.mp4" type="video/mp4">
+                您的浏览器不支持视频播放
+            </video>
+            <div class="video-play-btn" id="videoPlayBtn">▶</div>
+        </div>
+    </div>
+
+    <div class="loading-screen">
+        <div class="loading-animation"></div>
+        <p>加载中...</p>
+    </div>
+
+    <div class="h5-container">
+        <!-- 场景1：开场 -->
+        <section class="scene intro-scene" id="scene0">
+            <h1 class="intro-title">清朗网络空间</h1>
+            <h2 class="intro-subtitle">网络谣言共治行动</h2>
+            <div class="rumor-stats">
+                <div class="stat-item">
+                    <div class="stat-number">76%</div>
+                    <div>网民曾接触过谣言</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">3.2亿</div>
+                    <div>年度谣言举报量</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">65%</div>
+                    <div>谣言涉及社会民生</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">92%</div>
+                    <div>网民支持谣言治理</div>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="rumorTrendChart"></canvas>
+            </div>
+            <div class="scroll-hint">向下滑动查看更多内容 ↓</div>
+
+            <!-- 左侧边栏内容 -->
+            <div class="left-sidebar sidebar">
+                <div class="sidebar-card">
+                    <h3><i class="fas fa-shield-alt sidebar-icon "></i>网络安全指南</h3>
+                    <ul class="sidebar-list">
+                        <li>不轻易点击不明链接</li>
+                        <li>定期修改重要账号密码</li>
+                        <li>开启两步验证增强安全</li>
+                        <li>不随意泄露个人敏感信息</li>
+                        <li>安装正规杀毒软件并更新</li>
+                        <li>警惕钓鱼网站和诈骗信息</li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3><i class="fas fa-exclamation-triangle sidebar-icon"></i>谣言识别技巧</h3>
+                    <ul class="sidebar-list">
+                        <li>查看信息来源是否权威</li>
+                        <li>留意内容是否有明显偏见</li>
+                        <li>核实是否有多个信源报道</li>
+                        <li>警惕使用夸张标题的内容</li>
+                        <li>注意是否有科学依据支持</li>
+                    </ul>
+                    <a href="#" class="sidebar-btn secondary">查看完整指南</a>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3><i class="fas fa-gavel sidebar-icon"></i>相关法律法规</h3>
+                    <ul class="sidebar-list">
+                        <li>《网络安全法》</li>
+                        <li>《个人信息保护法》</li>
+                        <li>《互联网信息服务管理办法》</li>
+                        <li>《网络信息内容生态治理规定》</li>
+                        <li>《关于办理利用信息网络实施诽谤等刑事案件适用法律若干问题的解释》</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 右侧边栏内容 -->
+            <div class="right-sidebar sidebar">
+                <div class="sidebar-card">
+                    <h3><i class="fas fa-flag-alt sidebar-icon"></i>不良信息举报</h3>
+                    <div class="stats-item">
+                        <span class="stats-label">今日举报量</span>
+                        <span class="stats-value">3,287</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">处理完成率</span>
+                        <span class="stats-value">96.4%</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">平均处理时间</span>
+                        <span class="stats-value">2.3小时</span>
+                    </div>
+                    <button class="sidebar-btn" onclick="window.open('https://www.12377.cn', '_blank')">我要举报</button>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3><i class="fas fa-chart-line sidebar-icon"></i>清朗行动成果</h3>
+                    <div class="stats-item">
+                        <span class="stats-label">清理不良信息</span>
+                        <span class="stats-value">125万+</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">关闭违规账号</span>
+                        <span class="stats-value">8.7万</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">拦截有害链接</span>
+                        <span class="stats-value">320万+</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">网络环境改善</span>
+                        <span class="stats-value">89.2%</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3><i class="fas fa-gamepad sidebar-icon"></i>辟谣之战小游戏</h3>
+                    <p style="padding: 10px 0; line-height: 1.5; font-size: 0.9rem;">
+                        测试你的谣言识别能力，在游戏中分辨真相与谣言，成为网络空间的守护者！
+                    </p>
+                    <div class="game-preview"
+                        style="width: 100%; height: 120px; background: rgba(0, 40, 80, 0.5); border-radius: 8px; margin: 10px 0; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                        <img src="./images/辟谣小游戏.png" alt="游戏预览"
+                            style="width: 100%; height: 100%; object-fit: cover; opacity: 0.8;">
+                        <div style="position: absolute; color: #fff; text-shadow: 0 0 3px #000; font-weight: bold;">
+                            开始挑战
+                        </div>
+                    </div>
+                    <button class="sidebar-btn" id="playGameBtn1" style="margin-top: 10px;">
+                        开始游戏
+                    </button>
+                </div>
+            </div>
+
+
+            <style>
+                /* 确保原有内容不被侧边栏遮挡 */
+                .h5-container {
+                    margin-left: 280px;
+                    margin-right: 280px;
+                }
+
+                @media (max-width: 1200px) {
+                    .h5-container {
+                        margin-left: 240px;
+                        margin-right: 240px;
+                    }
+                }
+
+                @media (max-width: 992px) {
+                    .h5-container {
+                        margin-left: 0;
+                        margin-right: 0;
+                    }
+                }
+            </style>
+        </section>
+
+        <!-- 场景2：谣言类型 -->
+        <section class="scene types-scene" id="scene1">
+            <h1>常见谣言类型</h1>
+            <p>了解谣言分类，提高辨识能力</p>
+            <div class="type-cards">
+                <div class="type-card">
+                    <div class="type-icon">🏥</div>
+                    <h3>健康医疗</h3>
+                </div>
+                <div class="type-card">
+                    <div class="type-icon">💰</div>
+                    <h3>金融经济</h3>
+                </div>
+                <div class="type-card">
+                    <div class="type-icon">🚨</div>
+                    <h3>突发事件</h3>
+                </div>
+                <div class="type-card">
+                    <div class="type-icon">🔬</div>
+                    <h3>科学常识</h3>
+                </div>
+                <div class="type-card">
+                    <div class="type-icon">🍚</div>
+                    <h3>食品安全</h3>
+                </div>
+                <div class="type-card">
+                    <div class="type-icon">🌐</div>
+                    <h3>国际关系</h3>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="typeDistributionChart"></canvas>
+            </div>
+            <div class="scroll-hint">继续向下滑动 ↓</div>
+        </section>
+
+        <!-- 场景3：谣言案例 -->
+        <section class="scene case-scene" id="scene2">
+            <h1>近期谣言案例</h1>
+            <p>真实案例解析，提高防范意识</p>
+            <div class="case-carousel">
+                <div class="case-nav">
+                    <div class="case-nav-btn prev-btn">❮</div>
+                    <div class="case-nav-btn next-btn">❯</div>
+                </div>
+
+                <!-- 案例1 -->
+                <div class="case-slide active">
+                    <div class="case-title">某品牌饮用水含有害物质</div>
+                    <div class="case-date">2023年10月</div>
+                    <div class="case-content">
+                        <p>谣言内容：网络流传某知名品牌饮用水中含有害物质，长期饮用会导致癌症等疾病。</p>
+                        <p>谣言传播：该谣言通过社交媒体快速传播，配有伪造的"检测报告"和耸人听闻的标题，导致多地出现抢购其他品牌饮用水的现象。</p>
+                        <p>真相：市场监管部门对该品牌饮用水进行了专项抽检，结果显示所有指标均符合国家标准，未发现任何有害物质。伪造的检测报告存在明显漏洞和科学错误。</p>
+                    </div>
+                    <div class="case-source">来源：国家市场监督管理总局官网</div>
+                </div>
+
+                <!-- 案例2 -->
+                <div class="case-slide">
+                    <div class="case-title">某地将实施"封城"管控</div>
+                    <div class="case-date">2023年9月</div>
+                    <div class="case-content">
+                        <p>谣言内容：某社交平台出现"某地将于3日内实施全域封城"的消息，引发当地居民恐慌性抢购。</p>
+                        <p>谣言传播：该谣言以"内部消息"形式传播，配有伪造的政府文件截图，短时间内获得大量转发。</p>
+                        <p>真相：当地政府迅速通过官方渠道辟谣，表示将继续执行常态化防控措施，并无封城计划。伪造文件存在多处格式和表述错误。</p>
+                    </div>
+                    <div class="case-source">来源：当地政府新闻发布会</div>
+                </div>
+
+                <!-- 案例3 -->
+                <div class="case-slide">
+                    <div class="case-title">某水果打蜡致癌</div>
+                    <div class="case-date">2023年8月</div>
+                    <div class="case-content">
+                        <p>谣言内容：一段视频声称市场上销售的某类进口水果表面打蜡含有致癌物，食用前必须削皮。</p>
+                        <p>谣言传播：视频通过短视频平台广泛传播，获得数百万播放量，导致相关水果销量骤降。</p>
+                        <p>真相：农业部门专家解释，水果表面使用的是食品级蜡，符合安全标准，不会对人体健康造成危害。适量食用带皮水果反而能摄入更多膳食纤维。</p>
+                    </div>
+                    <div class="case-source">来源：农业农村部官网</div>
+                </div>
+
+                <!-- 案例4 -->
+                <div class="case-slide">
+                    <div class="case-title">吃核桃能100%治愈老年痴呆</div>
+                    <div class="case-date">2022年5月</div>
+                    <div class="case-content">
+                        <p>谣言内容：网传“每天吃3个核桃，坚持半年可治愈老年痴呆”，老年人群大量购买。</p>
+                        <p>谣言传播：在养生公众号、老年社交群传播，引述“国外最新研究”。</p>
+                        <p>真相：老年痴呆病因复杂，核桃仅含营养成分，无法治愈疾病，科学治疗需专业手段。</p>
+                    </div>
+                    <div class="case-source">来源：医学期刊辟谣文章</div>
+                </div>
+
+                <!-- 案例5 -->
+                <div class="case-slide">
+                    <div class="case-title">疫苗会让人永久不孕</div>
+                    <div class="case-date">2021年8月</div>
+                    <div class="case-content">
+                        <p>谣言内容：宣称“接种新冠疫苗会破坏生殖系统，导致永久不孕”，影响疫苗接种率。</p>
+                        <p>谣言传播：在反疫苗群体论坛、社交群传播，伪造“医学研究报告”。</p>
+                        <p>真相：疫苗经过严格临床试验，未发现影响生育的科学依据，接种利大于弊。</p>
+                    </div>
+                    <div class="case-source">来源：世界卫生组织声明</div>
+                </div>
+
+                <!-- 案例6 -->
+                <div class="case-slide">
+                    <div class="case-title">中药无副作用可长期服用</div>
+                    <div class="case-date">2022年7月</div>
+                    <div class="case-content">
+                        <p>谣言内容：宣称“中药都是天然成分，毫无副作用，可常年服用调理身体”，患者盲目长期服中药。</p>
+                        <p>谣言传播：在中医诊所宣传、中药论坛传播，强调“西药有毒，中药无害”。</p>
+                        <p>真相：是药三分毒，中药也有肝肾损伤等副作用，需遵医嘱辨证使用，不可盲目长期服用。</p>
+                    </div>
+                    <div class="case-source">来源：国家药监局科普</div>
+                </div>
+
+                <!-- 案例7 -->
+                <div class="case-slide">
+                    <div class="case-title">某银行倒闭，存款全损失</div>
+                    <div class="case-date">2022年2月</div>
+                    <div class="case-content">
+                        <p>谣言内容：网传“XX银行因经营不善倒闭，储户存款无法取出”，引发储户恐慌取款。</p>
+                        <p>谣言传播：在本地论坛、金融交流群传播，伪造“银行破产公告”截图。</p>
+                        <p>真相：该银行运营正常，存款保险可保障50万元以内存款安全，谣言系恶意造谣。</p>
+                    </div>
+                    <div class="case-source">来源：银保监会通报</div>
+                </div>
+
+                <!-- 案例8 -->
+                <div class="case-slide">
+                    <div class="case-title">原始股投资，上市翻百倍</div>
+                    <div class="case-date">2023年4月</div>
+                    <div class="case-content">
+                        <p>谣言内容：鼓吹“某公司原始股转让，即将上市，投资1万翻100倍”，吸引民众购买。</p>
+                        <p>谣言传播：在投资骗局群、线下宣讲会传播，伪造“上市辅导协议”。</p>
+                        <p>真相：普通人难接触真实优质原始股，此类多为诈骗，公司无上市可能，投资者血本无归。</p>
+                    </div>
+                    <div class="case-source">来源：证监会警示案例</div>
+                </div>
+
+                <!-- 案例9 -->
+                <div class="case-slide">
+                    <div class="case-title">外汇保证金交易，躺着赚美金</div>
+                    <div class="case-date">2021年10月</div>
+                    <div class="case-content">
+                        <p>谣言内容：宣称“外汇保证金交易，专业团队带单，每月盈利20%，轻松赚美金”，吸引投资者参与。</p>
+                        <p>谣言传播：在外汇交易群、社交平台传播，配虚假“盈利账单”截图。</p>
+                        <p>真相：外汇保证金交易杠杆高、风险极大，且国内无合法平台，多为诈骗，投资者资金易血本无归。</p>
+                    </div>
+                    <div class="case-source">来源：国家外汇管理局警示</div>
+                </div>
+
+                <!-- 案例10 -->
+                <div class="case-slide">
+                    <div class="case-title">本地将发生9级大地震</div>
+                    <div class="case-date">2022年8月</div>
+                    <div class="case-content">
+                        <p>谣言内容：网传“本地未来7天内将发生9级大地震”，引发民众恐慌，抢购应急物资。</p>
+                        <p>谣言传播：在社交平台、短视频平台传播，伪造“地震监测报告”截图。</p>
+                        <p>真相：地震短期预测是世界难题，官方从未发布此类预报，系网民编造谣言，相关人员被处罚。</p>
+                    </div>
+                    <div class="case-source">来源：应急管理部辟谣</div>
+                </div>
+            </div>
+            <div class="scroll-hint">继续向下滑动 ↓</div>
+        </section>
+
+        <!-- 场景4：识别方法 -->
+        <section class="scene identify-scene" id="scene3">
+            <h1>谣言识别方法</h1>
+            <p>掌握识别技巧，远离谣言困扰</p>
+
+            <div class="identify-container">
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>核实信息来源</h3>
+                            <p>查看信息是否来自权威机构或正规媒体，警惕匿名、模糊来源的信息。</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>交叉验证</h3>
+                            <p>通过多个可信渠道验证信息真实性，单一来源信息需谨慎对待。</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>理性分析</h3>
+                            <p>运用常识判断，警惕夸大、绝对化表述，情绪化内容往往不可靠。</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>利用辟谣平台</h3>
+                            <p>通过中国互联网联合辟谣平台等官方渠道查询信息真伪。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="impactChart"></canvas>
+                </div>
+
+                <div class="tips-card">
+                    <h3>谣言识别小贴士</h3>
+                    <ul>
+                        <li>警惕使用"紧急通知"、"震惊"等标题的内容</li>
+                        <li>注意信息中的时间、地点是否模糊不清</li>
+                        <li>专业领域信息查看是否有专家或机构背书</li>
+                        <li>交叉验证关键信息对涉及时间、地点、人物、数据等关键要素的信息，可通过多个可信渠道交叉核对。</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="scroll-hint">继续向下滑动 ↓</div>
+        </section>
+
+        <!-- 场景5：辟谣知识测试 -->
+        <section class="scene quiz-scene" id="scene4">
+            <h1>辟谣知识测试</h1>
+            <p>检验你的谣言识别能力</p>
+            <div class="quiz-container">
+                <div class="quiz-question" id="quizQuestion">
+                    以下哪项最可能是谣言？
+                </div>
+                <div class="quiz-options" id="quizOptions">
+                    <div class="quiz-option" data-correct="false">A. 国家卫健委发布的疫情防控指南</div>
+                    <div class="quiz-option" data-correct="true">B. 某不知名公众号发布的"惊人秘密：自来水中含避孕药"</div>
+                    <div class="quiz-option" data-correct="false">C. 新华社报道的最新政策解读</div>
+                    <div class="quiz-option" data-correct="false">D. 气象局发布的天气预报</div>
+                </div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+                <button class="quiz-next-btn" id="quizNextBtn">下一题</button>
+
+                <div class="quiz-result" id="quizResult">
+                    <h2>测试完成！</h2>
+                    <div class="quiz-score" id="quizScore">0/0</div>
+                    <p id="quizComment"></p>
+                    <button class="quiz-restart-btn" id="quizRestartBtn">重新测试</button>
+                </div>
+            </div>
+            <div class="scroll-hint">继续向下滑动 ↓</div>
+        </section>
+        </section>
+
+        <style>
+            .sidebar-scene {
+                background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+                background-size: 400% 400%;
+                animation: gradientShift 15s ease infinite;
+                color: white;
+            }
+
+            .sidebar-container {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+                width: 90%;
+                max-width: 800px;
+                margin-top: 30px;
+                opacity: 0;
+                transform: translateY(30px);
+                transition: all 0.8s ease 0.4s;
+            }
+
+            .scene.active .sidebar-container {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            .mobile-sidebar {
+                width: 100%;
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 15px;
+                backdrop-filter: blur(10px);
+                padding: 20px;
+                box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            @media (max-width: 992px) {
+                .left-sidebar,
+                .right-sidebar {
+                    display: none;
+                }
+                .h5-container {
+                    margin-left: 0 !important;
+                    margin-right: 0 !important;
+                }
+                .sidebar-scene .sidebar-card {
+                    transform: translateY(20px);
+                    opacity: 0;
+                    animation: fadeUp 0.6s forwards;
+                }
+
+                .sidebar-scene .sidebar-card:nth-child(1) {
+                    animation-delay: 0.3s;
+                }
+
+                .sidebar-scene .sidebar-card:nth-child(2) {
+                    animation-delay: 0.6s;
+                }
+
+                @keyframes fadeUp {
+                    to {
+                        transform: translateY(0);
+                        opacity: 1;
+                    }
+                }
+            }
+
+            @media (min-width: 993px) {
+                .sidebar-scene {
+                    display: none;
+                }
+            }
+
+            @media (max-width: 992px) {
+                .nav-dots {
+                    display: flex;
+                }
+
+                .nav-dot {
+                }
+            }
+        </style>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                if (window.innerWidth <= 992) {
+                    const navDots = document.querySelector('.nav-dots');
+                    const scenes = document.querySelectorAll('.scene');
+                    const newDot = document.createElement('div');
+                    newDot.className = 'nav-dot';
+                    newDot.dataset.index = '5'; 
+
+                    document.querySelectorAll('.nav-dot').forEach((dot, index) => {
+                        if (index >= 5) {
+                            dot.dataset.index = (parseInt(dot.dataset.index) + 1).toString();
+                        }
+                    });
+
+                    const sixthDot = document.querySelector('.nav-dot[data-index="5"]');
+                    sixthDot.parentNode.insertBefore(newDot, sixthDot);
+
+                    const originalScenes = Array.from(scenes).filter(scene => !scene.id.includes('sidebar'));
+                    originalScenes.forEach((scene, index) => {
+                        if (index >= 5) {
+                            scene.dataset.index = index + 1;
+                        }
+                    });
+                    document.getElementById('sceneSidebar').dataset.index = '5';
+
+                    initNavigation();
+                }
+
+                function initNavigation() {
+                    const navDots = document.querySelectorAll('.nav-dot');
+                    navDots.forEach(dot => {
+                        dot.addEventListener('click', function () {
+                            const index = parseInt(this.dataset.index);
+                            document.querySelectorAll('.scene').forEach((scene, i) => {
+                                scene.classList.toggle('active', i === index);
+                            });
+                            navDots.forEach((d, i) => {
+                                d.classList.toggle('active', i === index);
+                            });
+                            window.scrollTo(0, document.querySelector(`.scene:nth-child(${index + 1})`).offsetTop);
+                        });
+                    });
+                }
+            });
+        </script>
+
+        <section class="scene sidebar-scene" id="sceneSidebar">
+            <h1>信息中心</h1>
+            <p>网络安全与谣言防范指南</p>
+
+            <div class="sidebar-container">
+                <!-- 上卡片：网络安全指南、谣言识别技巧、相关法律法规 -->
+                <div class="mobile-sidebar top-card" style="max-height: 45vh; overflow-y: auto;">
+                    <div class="sidebar-card">
+                        <h3><i class="fas fa-shield-alt sidebar-icon "></i>网络安全指南</h3>
+                        <ul class="sidebar-list">
+                            <li>不轻易点击不明链接</li>
+                            <li>定期修改重要账号密码</li>
+                            <li>开启两步验证增强安全</li>
+                            <li>不随意泄露个人敏感信息</li>
+                            <li>安装正规杀毒软件并更新</li>
+                            <li>警惕钓鱼网站和诈骗信息</li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h3><i class="fas fa-exclamation-triangle sidebar-icon"></i>谣言识别技巧</h3>
+                        <ul class="sidebar-list">
+                            <li>查看信息来源是否权威</li>
+                            <li>留意内容是否有明显偏见</li>
+                            <li>核实是否有多个信源报道</li>
+                            <li>警惕使用夸张标题的内容</li>
+                            <li>注意是否有科学依据支持</li>
+                        </ul>
+                        <a href="#" class="sidebar-btn secondary">查看完整指南</a>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h3><i class="fas fa-gavel sidebar-icon"></i>相关法律法规</h3>
+                        <ul class="sidebar-list">
+                            <li>《网络安全法》</li>
+                            <li>《个人信息保护法》</li>
+                            <li>《互联网信息服务管理办法》</li>
+                            <li>《网络信息内容生态治理规定》</li>
+                            <li>《关于办理利用信息网络实施诽谤等刑事案件适用法律若干问题的解释》</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 下卡片：不良信息举报、清朗行动成果、辟谣之战小游戏 -->
+                <div class="mobile-sidebar bottom-card" style="max-height: 45vh; overflow-y: auto;">
+                    <div class="sidebar-card">
+                        <h3><i class="fas fa-flag-alt sidebar-icon"></i>不良信息举报</h3>
+                        <div class="stats-item">
+                            <span class="stats-label">今日举报量</span>
+                            <span class="stats-value">3,287</span>
+                        </div>
+                        <div class="stats-item">
+                            <span class="stats-label">处理完成率</span>
+                            <span class="stats-value">96.4%</span>
+                        </div>
+                        <div class="stats-item">
+                            <span class="stats-label">平均处理时间</span>
+                            <span class="stats-value">2.3小时</span>
+                        </div>
+                        <button class="sidebar-btn"
+                            onclick="window.open('https://www.12377.cn', '_blank')">我要举报</button>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h3><i class="fas fa-chart-line sidebar-icon"></i>清朗行动成果</h3>
+                        <div class="stats-item">
+                            <span class="stats-label">清理不良信息</span>
+                            <span class="stats-value">125万+</span>
+                        </div>
+                        <div class="stats-item">
+                            <span class="stats-label">关闭违规账号</span>
+                            <span class="stats-value">8.7万</span>
+                        </div>
+                        <div class="stats-item">
+                            <span class="stats-label">拦截有害链接</span>
+                            <span class="stats-value">320万+</span>
+                        </div>
+                        <div class="stats-item">
+                            <span class="stats-label">网络环境改善</span>
+                            <span class="stats-value">89.2%</span>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h3><i class="fas fa-gamepad sidebar-icon"></i>辟谣之战小游戏</h3>
+                        <p style="padding: 10px 0; line-height: 1.5; font-size: 0.9rem;">
+                            测试你的谣言识别能力，在游戏中分辨真相与谣言，成为网络空间的守护者！
+                        </p>
+                        <div class="game-preview"
+                            style="width: 100%; height: 120px; background: rgba(0, 40, 80, 0.5); border-radius: 8px; margin: 10px 0; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                            <img src="./images/辟谣小游戏.png" alt="游戏预览"
+                                style="width: 100%; height: 100%; object-fit: cover; opacity: 0.8;">
+                            <div style="position: absolute; color: #fff; text-shadow: 0 0 3px #000; font-weight: bold;">
+                                开始挑战
+                            </div>
+                        </div>
+                        <button class="sidebar-btn" id="playGameBtn2" style="margin-top: 10px;">
+                            开始游戏
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 场景6：行动号召 -->
+        <section class="scene action-scene" id="scene5">
+            <h1>共同行动，抵制谣言</h1>
+            <p>每个人都是网络环境的守护者</p>
+            <div class="action-cards">
+                <div class="action-card">
+                    <div class="action-icon">🚫</div>
+                    <h3>不造谣</h3>
+                    <p>尊重事实，不编造传播虚假信息</p>
+                </div>
+                <div class="action-card">
+                    <div class="action-icon">👀</div>
+                    <h3>不信谣</h3>
+                    <p>提高警惕，不轻易相信可疑信息</p>
+                </div>
+                <div class="action-card">
+                    <div class="action-icon">🔄</div>
+                    <h3>不传谣</h3>
+                    <p>理性判断，不随意转发未经证实内容</p>
+                </div>
+                <div class="action-card">
+                    <div class="action-icon">📢</div>
+                    <h3>会辟谣</h3>
+                    <p>学习方法，帮助身边人识别谣言</p>
+                </div>
+                <div class="action-card">
+                    <div class="action-icon">🚨</div>
+                    <h3>敢举报</h3>
+                    <p>发现谣言，积极向平台举报</p>
+                </div>
+                <div class="action-card">
+                    <div class="action-icon">📚</div>
+                    <h3>常学习</h3>
+                    <p>关注权威，了解科学知识和政策</p>
+                </div>
+            </div>
+            <div class="share-btn">分享这份辟谣指南</div>
+        </section>
+
+
+        <div class="navigation">
+            <div class="nav-dots">
+                <div class="nav-dot active" data-index="0"></div>
+                <div class="nav-dot" data-index="1"></div>
+                <div class="nav-dot" data-index="2"></div>
+                <div class="nav-dot" data-index="3"></div>
+                <div class="nav-dot" data-index="4"></div>
+                <div class="nav-dot" data-index="5"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        window.addEventListener('DOMContentLoaded', function () {
+            // 隐藏加载屏幕
+            setTimeout(function () {
+                document.querySelector('.loading-screen').style.opacity = '0';
+                setTimeout(function () {
+                    document.querySelector('.loading-screen').style.display = 'none';
+                    initPage();
+                }, 500);
+            }, 1500);
+
+            // 视频相关功能
+            const videoOverlay = document.getElementById('videoOverlay');
+            const videoClose = document.getElementById('videoClose');
+            const rumorVideo = document.getElementById('rumorVideo');
+            const videoPlayBtn = document.getElementById('videoPlayBtn');
+
+            videoClose.addEventListener('click', function () {
+                videoOverlay.style.opacity = '0';
+                setTimeout(function () {
+                    videoOverlay.style.display = 'none';
+                }, 500);
+            });
+
+            videoPlayBtn.addEventListener('click', function () {
+                if (rumorVideo.paused) {
+                    rumorVideo.play();
+                    videoPlayBtn.style.opacity = '0';
+                } else {
+                    rumorVideo.pause();
+                    videoPlayBtn.style.opacity = '1';
+                }
+            });
+
+            rumorVideo.addEventListener('play', function () {
+                videoPlayBtn.style.opacity = '0';
+            });
+
+            rumorVideo.addEventListener('pause', function () {
+                videoPlayBtn.style.opacity = '1';
+            });
+
+            rumorVideo.addEventListener('ended', function () {
+                videoOverlay.style.opacity = '0';
+                setTimeout(function () {
+                    videoOverlay.style.display = 'none';
+                }, 500);
+            });
+
+
+            document.getElementById('playGameBtn').addEventListener('click', function () {
+                window.location.href = 'xyx.html';
+            });
+        });
+
+
+        function initPage() {
+            const scenes = document.querySelectorAll('.scene');
+            const navDots = document.querySelectorAll('.nav-dot');
+            let currentScene = 0;
+
+
+
+
+            scenes[currentScene].classList.add('active');
+            animateScene1();
+
+
+            function createStarfield() {
+                const container = document.querySelector('.intro-scene');
+                const starsBg = document.createElement('div');
+                starsBg.className = 'stars-bg';
+                container.prepend(starsBg);
+
+                for (let i = 0; i < 150; i++) {
+                    const star = document.createElement('div');
+                    star.className = 'star';
+                    star.style.width = `${Math.random() * 3 + 1}px`;
+                    star.style.height = star.style.width;
+                    star.style.left = `${Math.random() * 100}%`;
+                    star.style.top = `${Math.random() * 100}%`;
+                    star.style.animationDelay = `${Math.random() * 3}s`;
+                    starsBg.appendChild(star);
+                }
+
+                for (let i = 0; i < 3; i++) {
+                    const comet = document.createElement('div');
+                    comet.className = 'comet';
+                    comet.style.left = `${Math.random() * 30}%`;
+                    comet.style.top = `${Math.random() * 30}%`;
+                    comet.style.animationDelay = `${Math.random() * 15}s`;
+                    starsBg.appendChild(comet);
+                }
+
+
+                const digitalParticles = document.createElement('div');
+                digitalParticles.className = 'digital-particles';
+                container.prepend(digitalParticles);
+
+                const chars = "01";
+                for (let i = 0; i < 50; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'digital-particle';
+                    particle.textContent = Array(10).fill(0).map(() => chars[Math.floor(Math.random() * chars.length)]).join('');
+                    particle.style.left = `${Math.random() * 100}%`;
+                    particle.style.animationDelay = `${Math.random() * 10}s`;
+                    particle.style.animationDuration = `${10 + Math.random() * 20}s`;
+                    digitalParticles.appendChild(particle);
+                }
+            }
+
+
+            function createLiquidBackground() {
+                const container = document.querySelector('.types-scene');
+                const liquidBg = document.createElement('div');
+                liquidBg.className = 'liquid-bg';
+                container.prepend(liquidBg);
+
+
+                const wave = document.createElement('div');
+                wave.className = 'liquid-wave';
+                liquidBg.appendChild(wave);
+
+
+                const colors = ['#6a11cb', '#2575fc', '#4568dc', '#b06ab3'];
+                for (let i = 0; i < 5; i++) {
+                    const blob = document.createElement('div');
+                    blob.className = 'liquid-blob';
+                    blob.style.width = `${200 + Math.random() * 300}px`;
+                    blob.style.height = blob.style.width;
+                    blob.style.left = `${Math.random() * 100}%`;
+                    blob.style.top = `${Math.random() * 100}%`;
+                    blob.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    blob.style.animationDelay = `${Math.random() * 15}s`;
+                    blob.style.animationDuration = `${10 + Math.random() * 20}s`;
+                    liquidBg.appendChild(blob);
+                }
+            }
+
+
+            function createHolographicBackground() {
+                const container = document.querySelector('.case-scene');
+                const holographicBg = document.createElement('div');
+                holographicBg.className = 'holographic-bg';
+                container.prepend(holographicBg);
+
+
+                const grid = document.createElement('div');
+                grid.className = 'grid-lines';
+                holographicBg.appendChild(grid);
+
+                const dataStream = document.createElement('div');
+                dataStream.className = 'data-stream';
+                holographicBg.appendChild(dataStream);
+
+                for (let i = 0; i < 20; i++) {
+                    const line = document.createElement('div');
+                    line.className = 'data-line';
+                    line.style.left = `${Math.random() * 100}%`;
+                    line.style.animationDelay = `${Math.random() * 10}s`;
+                    line.style.animationDuration = `${5 + Math.random() * 10}s`;
+                    line.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    dataStream.appendChild(line);
+                }
+            }
+
+
+            function createMolecularNetwork() {
+                const container = document.querySelector('.identify-scene');
+                const network = document.createElement('div');
+                network.className = 'molecular-network';
+                container.prepend(network);
+
+
+                const nodes = [];
+                const nodeCount = 15;
+
+                for (let i = 0; i < nodeCount; i++) {
+                    const node = document.createElement('div');
+                    node.className = 'network-node';
+                    node.style.left = `${10 + Math.random() * 80}%`;
+                    node.style.top = `${10 + Math.random() * 80}%`;
+                    node.style.animationDelay = `${Math.random() * 3}s`;
+                    network.appendChild(node);
+                    nodes.push(node);
+                }
+
+
+                for (let i = 0; i < nodes.length; i++) {
+                    for (let j = i + 1; j < nodes.length; j++) {
+
+                        if (Math.random() > 0.7) {
+                            const node1 = nodes[i];
+                            const node2 = nodes[j];
+
+                            const x1 = parseFloat(node1.style.left) / 100 * window.innerWidth;
+                            const y1 = parseFloat(node1.style.top) / 100 * window.innerHeight;
+                            const x2 = parseFloat(node2.style.left) / 100 * window.innerWidth;
+                            const y2 = parseFloat(node2.style.top) / 100 * window.innerHeight;
+
+                            const distance = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+
+
+                            if (distance < 300) {
+                                const angle = Math.atan2(y2 - y1, x2 - x1);
+                                const connection = document.createElement('div');
+                                connection.className = 'network-connection';
+                                connection.style.left = `${x1}px`;
+                                connection.style.top = `${y1}px`;
+                                connection.style.width = `${distance}px`;
+                                connection.style.transform = `rotate(${angle}rad)`;
+                                connection.style.animationDelay = `${Math.random() * 2}s`;
+                                network.appendChild(connection);
+                            }
+                        }
+                    }
+                }
+            }
+
+
+            function createNeuralBackground() {
+                const container = document.querySelector('.quiz-scene');
+                const neuralBg = document.createElement('div');
+                neuralBg.className = 'neural-bg';
+                container.prepend(neuralBg);
+
+
+                const neurons = [];
+                const neuronCount = 20;
+
+                for (let i = 0; i < neuronCount; i++) {
+                    const neuron = document.createElement('div');
+                    neuron.className = 'neuron';
+                    neuron.style.left = `${Math.random() * 100}%`;
+                    neuron.style.top = `${Math.random() * 100}%`;
+                    neuron.style.animationDelay = `${Math.random() * 4}s`;
+                    neuralBg.appendChild(neuron);
+                    neurons.push(neuron);
+                }
+
+                for (let i = 0; i < neurons.length; i++) {
+
+                    const connectionCount = 2 + Math.floor(Math.random() * 3);
+                    const connectedIndices = [];
+
+                    for (let j = 0; j < connectionCount; j++) {
+                        let targetIndex;
+                        do {
+                            targetIndex = Math.floor(Math.random() * neurons.length);
+                        } while (targetIndex === i || connectedIndices.includes(targetIndex));
+
+                        connectedIndices.push(targetIndex);
+
+                        const neuron1 = neurons[i];
+                        const neuron2 = neurons[targetIndex];
+
+                        const x1 = parseFloat(neuron1.style.left) / 100 * window.innerWidth;
+                        const y1 = parseFloat(neuron1.style.top) / 100 * window.innerHeight;
+                        const x2 = parseFloat(neuron2.style.left) / 100 * window.innerWidth;
+                        const y2 = parseFloat(neuron2.style.top) / 100 * window.innerHeight;
+
+                        const angle = Math.atan2(y2 - y1, x2 - x1);
+                        const distance = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+
+                        const dendrite = document.createElement('div');
+                        dendrite.className = 'dendrite';
+                        dendrite.style.left = `${x1}px`;
+                        dendrite.style.top = `${y1}px`;
+                        dendrite.style.width = `${distance}px`;
+                        dendrite.style.transform = `rotate(${angle}rad)`;
+                        dendrite.style.animationDelay = `${Math.random() * 3}s`;
+                        neuralBg.appendChild(dendrite);
+                    }
+                }
+            }
+
+
+            function createEnergyBackground() {
+                const container = document.querySelector('.action-scene');
+                const energyBg = document.createElement('div');
+                energyBg.className = 'energy-bg';
+                container.prepend(energyBg);
+
+
+                for (let i = 0; i < 50; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'energy-particle';
+                    particle.style.left = `${Math.random() * 100}%`;
+                    particle.style.top = `${Math.random() * 100}%`;
+                    particle.style.animationDelay = `${Math.random() * 2}s`;
+                    energyBg.appendChild(particle);
+                }
+
+
+                for (let i = 0; i < 10; i++) {
+                    const x = Math.random() * 100;
+                    const y = Math.random() * 100;
+                    const angle = Math.random() * Math.PI * 2;
+                    const length = 100 + Math.random() * 200;
+
+                    const beam = document.createElement('div');
+                    beam.className = 'energy-beam';
+                    beam.style.left = `${x}%`;
+                    beam.style.top = `${y}%`;
+                    beam.style.width = `${length}px`;
+                    beam.style.transform = `rotate(${angle}rad)`;
+                    beam.style.animationDelay = `${Math.random() * 3}s`;
+                    energyBg.appendChild(beam);
+                }
+
+
+                for (let i = 0; i < 5; i++) {
+                    const burst = document.createElement('div');
+                    burst.className = 'energy-burst';
+                    burst.style.left = `${Math.random() * 100}%`;
+                    burst.style.top = `${Math.random() * 100}%`;
+                    burst.style.animationDelay = `${Math.random() * 4}s`;
+                    energyBg.appendChild(burst);
+                }
+            }
+
+            // 场景1动画
+            function animateScene1() {
+                createStarfield();
+
+                setTimeout(() => {
+                    document.querySelector('.intro-title').style.opacity = '1';
+                    document.querySelector('.intro-title').style.transform = 'translateY(0)';
+                    document.querySelector('.intro-title').style.transition = 'all 1s ease';
+                }, 300);
+
+                setTimeout(() => {
+                    document.querySelector('.intro-subtitle').style.opacity = '1';
+                    document.querySelector('.intro-subtitle').style.transform = 'translateY(0)';
+                    document.querySelector('.intro-subtitle').style.transition = 'all 1s ease';
+                }, 600);
+
+
+                setTimeout(() => {
+                    document.querySelector('.rumor-stats').style.opacity = '1';
+                    const statItems = document.querySelectorAll('.stat-item');
+                    statItems.forEach((item, index) => {
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'translateY(0)';
+                            item.style.transition = 'all 0.5s ease';
+                        }, index * 200);
+                    });
+                }, 1000);
+
+
+                setTimeout(() => {
+                    const ctx = document.getElementById('rumorTrendChart').getContext('2d');
+                    new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: ['1月', '2月', '3月', '4月', '5月', '6月'],
+                            datasets: [{
+                                label: '谣言数量',
+                                data: [1200, 1900, 1700, 2100, 1600, 1400],
+                                borderColor: 'rgba(255, 107, 107, 0.8)',
+                                backgroundColor: 'rgba(255, 107, 107, 0.1)',
+                                tension: 0.4,
+                                fill: true
+                            }, {
+                                label: '辟谣数量',
+                                data: [900, 1600, 1800, 2300, 1900, 1700],
+                                borderColor: 'rgba(107, 194, 255, 0.8)',
+                                backgroundColor: 'rgba(107, 194, 255, 0.1)',
+                                tension: 0.4,
+                                fill: true
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    grid: {
+                                        color: 'rgba(255, 255, 255, 0.1)'
+                                    },
+                                    ticks: {
+                                        color: 'rgba(255, 255, 255, 0.7)'
+                                    }
+                                },
+                                x: {
+                                    grid: {
+                                        color: 'rgba(255, 255, 255, 0.1)'
+                                    },
+                                    ticks: {
+                                        color: 'rgba(255, 255, 255, 0.7)'
+                                    }
+                                }
+                            },
+                            plugins: {
+                                legend: {
+                                    labels: {
+                                        color: 'rgba(255, 255, 255, 0.9)'
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }, 1500);
+            }
+
+            // 场景2动画
+            function animateScene2() {
+                createLiquidBackground();
+
+
+                setTimeout(() => {
+                    const typeCards = document.querySelectorAll('.type-card');
+                    typeCards.forEach((card, index) => {
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'scale(1)';
+                        }, index * 150);
+                    });
+                }, 500);
+
+                setTimeout(() => {
+                    const ctx = document.getElementById('typeDistributionChart').getContext('2d');
+                    new Chart(ctx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['健康医疗', '金融经济', '突发事件', '科学常识', '食品安全', '国际关系'],
+                            datasets: [{
+                                data: [30, 15, 20, 10, 15, 10],
+                                backgroundColor: [
+                                    'rgba(255, 99, 132, 0.7)',
+                                    'rgba(54, 162, 235, 0.7)',
+                                    'rgba(255, 206, 86, 0.7)',
+                                    'rgba(75, 192, 192, 0.7)',
+                                    'rgba(153, 102, 255, 0.7)',
+                                    'rgba(255, 159, 64, 0.7)'
+                                ],
+                                borderColor: 'rgba(255, 255, 255, 0.3)',
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    position: 'right',
+                                    labels: {
+                                        color: 'rgba(255, 255, 255, 0.9)',
+                                        font: {
+                                            size: 11
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }, 1000);
+            }
+
+            function initCaseCarousel() {
+                createHolographicBackground();
+
+                const slides = document.querySelectorAll('.case-slide');
+                const prevBtn = document.querySelector('.prev-btn');
+                const nextBtn = document.querySelector('.next-btn');
+                let currentSlide = 0;
+
+
+                function showSlide(index) {
+                    slides.forEach(slide => slide.classList.remove('active'));
+                    slides[index].classList.add('active');
+                }
+
+                // 上一张
+                prevBtn.addEventListener('click', () => {
+                    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+                    showSlide(currentSlide);
+                });
+
+                // 下一张
+                nextBtn.addEventListener('click', () => {
+                    currentSlide = (currentSlide + 1) % slides.length;
+                    showSlide(currentSlide);
+                });
+
+                // 自动轮播
+                setInterval(() => {
+                    currentSlide = (currentSlide + 1) % slides.length;
+                    showSlide(currentSlide);
+                }, 8000);
+            }
+
+            // 场景3动画
+            function animateScene3() {
+                createMolecularNetwork();
+
+
+                setTimeout(() => {
+                    const steps = document.querySelectorAll('.step');
+                    steps.forEach((step, index) => {
+                        setTimeout(() => {
+                            step.style.opacity = '1';
+                            step.style.transform = 'translateX(0)';
+                            step.style.transition = 'all 0.6s ease';
+                        }, index * 300);
+                    });
+                }, 500);
+
+
+                setTimeout(() => {
+                    const ctx = document.getElementById('impactChart').getContext('2d');
+                    new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: ['1小时', '1天', '1周', '1月'],
+                            datasets: [{
+                                label: '谣言传播范围(万人)',
+                                data: [5, 30, 120, 200],
+                                backgroundColor: 'rgba(255, 255, 255, 0.3)',
+                                borderColor: 'rgba(255, 255, 255, 0.7)',
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    grid: {
+                                        color: 'rgba(255, 255, 255, 0.1)'
+                                    },
+                                    ticks: {
+                                        color: 'rgba(255, 255, 255, 0.7)'
+                                    }
+                                },
+                                x: {
+                                    grid: {
+                                        color: 'rgba(255, 255, 255, 0.1)'
+                                    },
+                                    ticks: {
+                                        color: 'rgba(255, 255, 255, 0.7)'
+                                    }
+                                }
+                            },
+                            plugins: {
+                                legend: {
+                                    labels: {
+                                        color: 'rgba(255, 255, 255, 0.9)'
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }, 1000);
+            }
+
+            // 初始化测试
+            function initQuiz() {
+                createNeuralBackground();
+
+                const questions = [
+                    {
+                        question: "以下哪项最可能是谣言？",
+                        options: [
+                            "A. 国家卫健委发布的疫情防控指南",
+                            "B. 某不知名公众号发布的'惊人秘密：自来水中含避孕药'",
+                            "C. 新华社报道的最新政策解读",
+                            "D. 气象局发布的天气预报"
+                        ],
+                        correct: 1,
+                        feedback: "正确答案是B。谣言往往来自非权威来源，使用夸张标题吸引眼球，内容缺乏科学依据。"
+                    },
+                    {
+                        question: "当你看到一条'紧急通知'类信息时，首先应该做什么？",
+                        options: [
+                            "A. 立即转发给亲友提醒他们",
+                            "B. 先核实信息来源是否可靠",
+                            "C. 不关心，直接忽略",
+                            "D. 在评论区表达愤怒"
+                        ],
+                        correct: 1,
+                        feedback: "正确答案是B。面对紧急信息，首先应核实来源的可靠性，避免成为谣言传播者。"
+                    },
+                    {
+                        question: "以下哪种说法更可能是真实的？",
+                        options: [
+                            "A. '神奇疗法：一种植物能治愈所有癌症'",
+                            "B. '专家研究表明：适量运动有益健康'",
+                            "C. '惊天秘密：某食品含有不明毒素，吃了就致癌'",
+                            "D. '内部消息：下周将有大地震发生'"
+                        ],
+                        correct: 1,
+                        feedback: "正确答案是B。真实信息通常表述严谨，有科学依据，而不是使用绝对化、夸张的表述。"
+                    },
+                    {
+                        question: "刷到“明星去世”热搜，那种做法更理性？",
+                        options: [
+                            "A. '查权威媒体是否报道'",
+                            "B. '立刻转发悼念博眼球'",
+                            "C. '在评论区辱骂营销号'",
+                            "D. '当没看见继续刷'"
+                        ],
+                        correct: 0,
+                        feedback: "正确答案是A。网络信息真假难测，以权威媒体发布为准，避免传播不实消息。"
+                    },
+                    {
+                        question: "看到“投资内幕，稳赚不赔”广告，要怎么做",
+                        options: [
+                            "A. '马上投钱盼暴富'",
+                            "B. '觉得是诈骗但不管'",
+                            "C. '推荐给身边朋友'",
+                            "D. '找金融从业者咨询'",
+                        ],
+                        correct: 3,
+                        feedback: "正确答案是D。高收益承诺多有陷阱，通过专业人士核实，规避投资诈骗风险"
+                    },
+                    {
+                        question: "朋友圈疯传“输液能通血管预防心脑血管病”，要跟风吗？",
+                        options: [
+                            "A. '赶紧去输，预防最重要'",
+                            "B. '只输一次应该没事'",
+                            "C. '别盲目，正常输液反而可能增加风险'",
+                            "D. '别人输我也输'",
+                        ],
+                        correct: 2,
+                        feedback: "正确答案是C。健康人输液通血管无科学依据，还可能因输液引发感染、静脉炎等风险，预防心脑血管病应靠健康生活方式。"
+                    },
+                    {
+                        question: "吃胎盘能大补，增强免疫力是真的吗？",
+                        options: [
+                            "A. '真的，传统都说大补'",
+                            "B. '可以试试，说不定有用'",
+                            "C. '没科学依据，还可能有健康隐患'",
+                            "D. '只吃一点点没事'",
+                        ],
+                        correct: 2,
+                        feedback: "正确答案是C。胎盘成分复杂，可能携带病菌、药物残渣，且“大补”无科学支撑，食用存在健康风险"
+                    },
+                    {
+                        question: "拔智齿能瘦脸，想瘦脸可以这么做吗？",
+                        options: [
+                            "A. '可以，好多人拔了就瘦脸'",
+                            "B. '因人而异，智齿位置不影响脸部轮廓'",
+                            "C. '必须拔上下两颗才有用'",
+                            "D. '拔完肯定瘦'",
+                        ],
+                        correct: 1,
+                        feedback: "正确答案是B。脸部轮廓由颌骨、肌肉等决定，智齿长在颌骨内，拔除不改变骨骼结构，无法瘦脸"
+                    },
+                    {
+                        question: "‘虚拟货币挖矿能赚大钱，赶紧加入’，能参与吗？",
+                        options: [
+                            "A. '可以，抓住暴富机会'",
+                            "B. '偷偷挖，不被发现就行'",
+                            "C. '买矿机托管最省心'",
+                            "D. '国内已全面禁止，且耗能高、风险大'",
+                        ],
+                        correct: 3,
+                        feedback: "正确答案是D。虚拟货币“挖矿”被列为淘汰类产业，存在法律风险、市场波动风险，参与可能血本无归。"
+                    },
+                    {
+                        question: "台风来了，开窗通风能平衡气压，要这么做吗？",
+                        options: [
+                            "A. '开窗会使台风摧毁室内'",
+                            "B. '开窗能减轻房屋压力'",
+                            "C. '开小缝试试'",
+                            "D. '住高层可以开窗'",
+                        ],
+                        correct: 0,
+                        feedback: "正确答案是A。台风风力大，开窗会让强风灌入，破坏家具、掀翻屋顶、应紧闭门窗、加固防风"
+                    },
+                    {
+                        question: "手机基站辐射大，离住宅越远越好’，说法对吗？",
+                        options: [
+                            "A. 对，辐射致癌，必须远离",
+                            "B. 基站辐射在安全标准内，无需过度担忧",
+                            "C. 晚上基站辐射更大",
+                            "D. 拆了基站手机信号更好"
+                        ],
+                        correct: 1,
+                        feedback: "正确答案是B。手机基站辐射值远低于安全限值，合理布局基站是保障信号的必要设施，无需恐慌。"
+                    },
+                    {
+                        question: "‘人工智能会自主思考，很快统治人类’，会发生吗？",
+                        options: [
+                            "A.  目前AI是工具，无自主意识，不会主动‘统治’",
+                            "B.肯定会，AI越来越聪明",
+                            "C. 只有中国AI安全，外国的危险",
+                            "D. 给AI断电就能阻止"
+                        ],
+                        correct: 0,
+                        feedback: "正确答案是A。AI基于算法和数据运行，无自我意识与主观意图，‘统治人类’是科幻想象，非现实威胁。"
+                    },
+                    {
+                        question: "'草莓打了膨大剂，吃了会致癌'，还能吃吗？",
+                        options: [
+                            "A. 不能，全是药，致癌",
+                            "B. 只吃进口草莓安全",
+                            "C. 合规使用膨大剂无害，清洗干净可食用",
+                            "D. 煮着吃就能分解膨大剂"
+                        ],
+                        correct: 2,
+                        feedback: "正确答案是C。农业用膨大剂属合法调节剂，用量规范时残留极低，洗净后吃草莓风险可忽略。"
+                    },
+                    {
+                        question: "‘某国‘自由航行’，是合法维护权益’，真的合法吗？",
+                        options: [
+                            "A. 合法，国际公约允许",
+                            "B. 联合国批准就合法",
+                            "C. 只有大国‘自由航行’才合法",
+                            "D. 常是变相挑衅，侵犯他国主权，违反国际法精神",
+                        ],
+                        correct: 3,
+                        feedback: "正确答案是D。‘自由航行’若未经主权国允许、挑衅性进入领海，实质是霸权行为，违背《联合国海洋法公约》中‘尊重主权’原则。"
+                    },
+                    {
+                        question: "‘外交‘强硬’就是‘军事对抗’，会引发战争’，理解对吗？",
+                        options: [
+                            "A. 外交强硬是捍卫主权，合理博弈≠军事对抗，和平谈判仍是主流",
+                            "B. 对，强硬外交必然打仗",
+                            "C. 只有软弱外交能保和平",
+                            "D. 小国强硬外交才危险"
+                        ],
+                        correct: 0,
+                        feedback: "正确答案是A。外交强硬是维护国家利益的必要姿态，通过谈判、制裁等手段博弈，而非直接军事冲突，和平解决争端是国际共识。"
+                    },
+
+
+                ];
+
+                let currentQuestion = 0;
+                let score = 0;
+
+                const questionEl = document.getElementById('quizQuestion');
+                const optionsEl = document.getElementById('quizOptions');
+                const feedbackEl = document.getElementById('quizFeedback');
+                const nextBtn = document.getElementById('quizNextBtn');
+                const resultEl = document.getElementById('quizResult');
+                const scoreEl = document.getElementById('quizScore');
+                const commentEl = document.getElementById('quizComment');
+                const restartBtn = document.getElementById('quizRestartBtn');
+
+
+                function loadQuestion(index) {
+                    const q = questions[index]
+                    questionEl.textContent = q.question;
+
+
+                    optionsEl.innerHTML = '';
+
+
+                    q.options.forEach((option, i) => {
+                        const optionEl = document.createElement('div');
+                        optionEl.className = 'quiz-option';
+                        optionEl.textContent = option;
+                        optionEl.dataset.correct = i === q.correct;
+
+                        optionEl.addEventListener('click', () => {
+
+                            if (document.querySelector('.quiz-option.selected')) return;
+
+                            optionEl.classList.add('selected');
+
+
+                            if (i === q.correct) {
+                                optionEl.classList.add('correct');
+                                score++;
+                            } else {
+                                optionEl.classList.add('incorrect');
+
+                                document.querySelectorAll('.quiz-option')[q.correct].classList.add('correct');
+                            }
+
+
+                            feedbackEl.textContent = q.feedback;
+                            feedbackEl.classList.add('show');
+
+
+                            nextBtn.classList.add('show');
+                        });
+
+                        optionsEl.appendChild(optionEl);
+                    });
+
+
+                    feedbackEl.classList.remove('show');
+                    nextBtn.classList.remove('show');
+                }
+
+
+                function showResult() {
+                    questionEl.style.display = 'none';
+                    optionsEl.style.display = 'none';
+                    nextBtn.style.display = 'none';
+                    feedbackEl.style.display = 'none';
+
+                    resultEl.classList.add('show');
+                    scoreEl.textContent = `${score}/${questions.length}`;
+
+
+                    if (score === questions.length) {
+                        commentEl.textContent = "太棒了！你有很强的谣言识别能力！";
+                    } else if (score > 0) {
+                        commentEl.textContent = "不错哦！继续学习可以提高你的谣言识别能力。";
+                    } else {
+                        commentEl.textContent = "别灰心，多了解谣言识别方法，你会进步的！";
+                    }
+                }
+
+
+                nextBtn.addEventListener('click', () => {
+                    currentQuestion++;
+                    if (currentQuestion < questions.length) {
+                        loadQuestion(currentQuestion);
+                    } else {
+                        showResult();
+                    }
+                });
+
+
+                restartBtn.addEventListener('click', () => {
+                    currentQuestion = 0;
+                    score = 0;
+                    resultEl.classList.remove('show');
+                    questionEl.style.display = 'block';
+                    optionsEl.style.display = 'flex';
+                    feedbackEl.style.display = 'block';
+                    loadQuestion(currentQuestion);
+                });
+
+
+                loadQuestion(currentQuestion);
+            }
+
+
+            function animateScene5() {
+                createEnergyBackground();
+
+
+                setTimeout(() => {
+                    const actionCards = document.querySelectorAll('.action-card');
+                    actionCards.forEach((card, index) => {
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'scale(1)';
+                        }, index * 150);
+                    });
+                }, 500);
+
+
+                setTimeout(() => {
+                    document.querySelector('.share-btn').addEventListener('click', function () {
+                        alert('选择您要分享的平台！');
+                    });
+                }, 1000);
+            }
+
+
+            function goToScene(index) {
+                if (index === currentScene) return;
+
+
+                scenes[currentScene].classList.remove('active');
+
+
+                currentScene = index;
+
+
+                scenes[currentScene].classList.add('active');
+
+
+                navDots.forEach((dot, i) => {
+                    if (i === currentScene) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                })
+
+                scenes[currentScene].scrollIntoView({ behavior: 'smooth' });
+
+
+                switch (currentScene) {
+                    case 0:
+                        animateScene1();
+                        break;
+                    case 1:
+                        animateScene2();
+                        break;
+                    case 2:
+                        initCaseCarousel();
+                        break;
+                    case 3:
+                        animateScene3();
+                        break;
+                    case 4:
+                        initQuiz();
+                        break;
+                    case 5:
+                        animateScene5();
+                        break;
+                }
+            }
+            navDots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    const index = parseInt(dot.dataset.index);
+                    goToScene(index);
+                });
+            });
+
+
+            let touchStartY = 0;
+            let touchEndY = 0;
+
+
+            document.addEventListener('wheel', (e) => {
+                if (e.deltaY > 0 && currentScene < scenes.length - 1) {
+
+                    goToScene(currentScene + 1);
+                } else if (e.deltaY < 0 && currentScene > 0) {
+
+                    goToScene(currentScene - 1);
+                }
+            });
+
+
+            document.addEventListener('touchstart', (e) => {
+                touchStartY = e.changedTouches[0].screenY;
+            }, false);
+
+            document.addEventListener('touchend', (e) => {
+                touchEndY = e.changedTouches[0].screenY;
+                handleSwipe();
+            }, false);
+
+            function handleSwipe() {
+                const swipeThreshold = 50;
+
+                if (touchStartY - touchEndY > swipeThreshold && currentScene < scenes.length - 1) {
+
+                    goToScene(currentScene + 1);
+                } else if (touchEndY - touchStartY > swipeThreshold && currentScene > 0) {
+
+                    goToScene(currentScene - 1);
+                }
+            }
+        }
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const videoElement = document.querySelector('.video-container video');
+            const closeButton = document.querySelector('.video-close');
+
+
+            if (closeButton && videoElement) {
+                closeButton.addEventListener('click', function () {
+
+                    videoElement.pause();
+
+                    videoElement.currentTime = 0;
+
+                    document.querySelector('.video-overlay').style.opacity = 0;
+                    setTimeout(() => {
+                        document.querySelector('.video-overlay').style.display = 'none';
+                    }, 500);
+                });
+            }
+        });
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            window.addEventListener('scroll', updateSidebarBackground);
+
+
+            updateSidebarBackground();
+
+            function updateSidebarBackground() {
+                const scenes = document.querySelectorAll('.scene');
+                const sidebars = document.querySelectorAll('.sidebar');
+                let activeScene = null;
+
+
+                scenes.forEach(scene => {
+                    const rect = scene.getBoundingClientRect();
+
+                    if (rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2) {
+                        activeScene = scene;
+                    }
+                });
+
+                if (activeScene) {
+
+                    const computedStyle = window.getComputedStyle(activeScene);
+                    const bg = computedStyle.background;
+
+
+                    sidebars.forEach(sidebar => {
+                        sidebar.style.backgroundColor = 'rgba(255, 255, 255, 0.7)';
+                        sidebar.style.backdropFilter = 'blur(10px)';
+
+
+                        const cards = sidebar.querySelectorAll('.sidebar-card');
+                        cards.forEach(card => {
+                            card.style.backgroundColor = 'rgba(255, 255, 255, 0.8)';
+                        });
+                    });
+                }
+            }
+        });
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const leftSidebar = document.querySelector('.left-sidebar');
+            const rightSidebar = document.querySelector('.right-sidebar');
+
+
+            function handleSidebarScroll(event) {
+
+                event.stopPropagation();
+
+                event.preventDefault();
+
+
+                const sidebar = event.currentTarget;
+
+
+                const scrollAmount = event.deltaY;
+
+
+                sidebar.scrollTop += scrollAmount;
+            }
+
+            if (leftSidebar) {
+                leftSidebar.addEventListener('wheel', handleSidebarScroll);
+            }
+
+            if (rightSidebar) {
+                rightSidebar.addEventListener('wheel', handleSidebarScroll);
+            }
+        });
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+            function handleMobileNavigation() {
+                if (window.innerWidth <= 992) {
+                    const scenes = document.querySelectorAll('.scene');
+                    const navDots = document.querySelector('.nav-dots');
+                    const sceneSidebar = document.getElementById('sceneSidebar');
+                    const scene5 = document.getElementById('scene5');
+                    if (sceneSidebar && scene5 && sceneSidebar.nextSibling !== scene5) {
+                        scene5.parentNode.insertBefore(sceneSidebar, scene5);
+                    }
+                    const dotCount = navDots.querySelectorAll('.nav-dot').length;
+                    const sceneCount = scenes.length;
+
+                    if (dotCount !== sceneCount) {
+                        navDots.innerHTML = '';
+                        scenes.forEach((_, index) => {
+                            const dot = document.createElement('div');
+                            dot.className = 'nav-dot';
+                            dot.dataset.index = index;
+                            navDots.appendChild(dot);
+                            dot.addEventListener('click', () => {
+                                goToScene(index);
+                            });
+                        });
+                    }
+
+                    // 确保页面滚动正确
+                    window.addEventListener('resize', () => {
+                        if (window.innerWidth <= 992) {
+                            const activeScene = document.querySelector('.scene.active');
+                            if (activeScene) {
+                                const index = Array.from(scenes).indexOf(activeScene);
+                                window.scrollTo(0, scenes[index].offsetTop);
+                            }
+                        }
+                    });
+                }
+            }
+
+            // 初始化移动端导航
+            handleMobileNavigation();
+            window.addEventListener('resize', handleMobileNavigation);
+            let touchStartY = 0;
+            let touchEndY = 0;
+            const swipeThreshold = 50;
+            let currentScene = 0;
+            const scenes = document.querySelectorAll('.scene');
+
+            function goToScene(index) {
+                currentScene = index;
+                scenes.forEach((scene, i) => {
+                    scene.classList.toggle('active', i === index);
+                });
+
+                document.querySelectorAll('.nav-dot').forEach((dot, i) => {
+                    dot.classList.toggle('active', i === index);
+                });
+
+                window.scrollTo({
+                    top: scenes[index].offsetTop,
+                    behavior: 'smooth'
+                });
+            }
+            document.addEventListener('touchstart', (e) => {
+                touchStartY = e.changedTouches[0].screenY;
+            }, false);
+
+            document.addEventListener('touchend', (e) => {
+                touchEndY = e.changedTouches[0].screenY;
+                handleSwipe();
+            }, false);
+
+            function handleSwipe() {
+                if (touchStartY - touchEndY > swipeThreshold && currentScene < scenes.length - 1) {
+                    goToScene(currentScene + 1);
+                } else if (touchEndY - touchStartY > swipeThreshold && currentScene > 0) {
+                    goToScene(currentScene - 1);
+                }
+            }
+            function resizeCharts() {
+                if (window.innerWidth <= 992) {
+                    const charts = document.querySelectorAll('canvas');
+                    charts.forEach(canvas => {
+                        const ctx = canvas.getContext('2d');
+                        if (ctx.chart) {
+                            ctx.chart.resize();
+                        }
+                    });
+                }
+            }
+            window.addEventListener('load', resizeCharts);
+            window.addEventListener('resize', resizeCharts);
+        });
+
+document.addEventListener('DOMContentLoaded', function() {
+    if (window.innerWidth <= 992) {
+        const sceneSidebar = document.getElementById('sceneSidebar');
+        const topCard = document.querySelector('.mobile-sidebar.top-card');
+        const bottomCard = document.querySelector('.mobile-sidebar.bottom-card');
+        
+        if (sceneSidebar && topCard && bottomCard) {
+            topCard.addEventListener('wheel', function(e) {
+                const isAtTop = this.scrollTop === 0;
+                const isAtBottom = this.scrollTop + this.clientHeight >= this.scrollHeight;
+                
+                if ((isAtTop && e.deltaY < 0) || (isAtBottom && e.deltaY > 0)) {
+                    return;
+                }
+                
+                e.stopPropagation();
+            });
+            
+            bottomCard.addEventListener('wheel', function(e) {
+                const isAtTop = this.scrollTop === 0;
+                const isAtBottom = this.scrollTop + this.clientHeight >= this.scrollHeight;
+                
+                if ((isAtTop && e.deltaY < 0) || (isAtBottom && e.deltaY > 0)) {
+                    return;
+                }
+                
+                e.stopPropagation();
+            });
+            
+            let touchStartY = 0;
+            let currentCard = null;
+            sceneSidebar.addEventListener('touchstart', function(e) {
+                touchStartY = e.touches[0].clientY;
+                if (isElementInViewport(e.touches[0], topCard)) {
+                    currentCard = topCard;
+                } else if (isElementInViewport(e.touches[0], bottomCard)) {
+                    currentCard = bottomCard;
+                } else {
+                    currentCard = null;
+                }
+            });
+            
+            sceneSidebar.addEventListener('touchmove', function(e) {
+                if (!currentCard) return;
+                
+                const touchY = e.touches[0].clientY;
+                const diffY = touchStartY - touchY;
+                touchStartY = touchY;
+                
+                const isAtTop = currentCard.scrollTop === 0;
+                const isAtBottom = currentCard.scrollTop + currentCard.clientHeight >= currentCard.scrollHeight;
+                
+                if ((isAtTop && diffY < 0) || (isAtBottom && diffY > 0)) {
+                    currentCard = null; 
+                    return;
+                }
+                
+                currentCard.scrollTop += diffY;
+                e.preventDefault();
+            });
+        }
+    }
+    
+    function isElementInViewport(touch, element) {
+        const rect = element.getBoundingClientRect();
+        return (
+            touch.clientX >= rect.left &&
+            touch.clientX <= rect.right &&
+            touch.clientY >= rect.top &&
+            touch.clientY <= rect.bottom
+        );
+    }
+});
+
+window.addEventListener('DOMContentLoaded', function () {
+        const gameButtons = [
+            document.getElementById('playGameBtn1'),
+            document.getElementById('playGameBtn2')
+        ];
+        
+        gameButtons.forEach(btn => {
+            if (btn) {
+                btn.addEventListener('click', goToGame);
+                btn.addEventListener('touchstart', function(e) {
+                    e.preventDefault(); 
+                    goToGame();
+                });
+            }
+        });
+        
+        function goToGame() {
+            window.location.href = 'xyx.html';
+        }
+    });
+    </script>
+    <script src="share-script.js"></script>
+</body>
+
+</html>
